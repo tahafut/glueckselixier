@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B6BB8"/>
+      <stop offset="100%" stop-color="#6A4E93"/>
+    </linearGradient>
+    <linearGradient id="trank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6E3B8"/>
+      <stop offset="100%" stop-color="#E0B860"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Kolben -->
+  <g stroke="#FDF6EA" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M204 122 L204 214 L128 336 A104 104 0 0 0 216 396 L296 396 A104 104 0 0 0 384 336 L308 214 L308 122"/>
+    <path d="M188 116 L324 116"/>
+  </g>
+
+  <!-- Trank -->
+  <path d="M158 300 Q256 274 354 300 L384 348 A104 104 0 0 1 296 396 L216 396 A104 104 0 0 1 128 348 Z" fill="url(#trank)"/>
+
+  <!-- Blasen -->
+  <circle cx="212" cy="344" r="15" fill="#6A4E93" opacity=".28"/>
+  <circle cx="288" cy="368" r="10" fill="#6A4E93" opacity=".28"/>
+  <circle cx="252" cy="252" r="11" fill="#FDF6EA" opacity=".9"/>
+  <circle cx="278" cy="212" r="7" fill="#FDF6EA" opacity=".7"/>
+
+  <!-- Funkeln -->
+  <path d="M404 138 l11 28 28 11 -28 11 -11 28 -11 -28 -28 -11 28 -11 Z" fill="#FDF6EA"/>
+  <path d="M112 178 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7 Z" fill="#FDF6EA" opacity=".75"/>
+</svg>

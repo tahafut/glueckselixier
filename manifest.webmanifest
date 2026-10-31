@@ -1,0 +1,28 @@
+{
+  "name": "Glückselixier – nach al-Ghazālī",
+  "short_name": "Glückselixier",
+  "description": "Braue dein persönliches Glückselixier – eine Werkstatt der Tugenden für den Philosophieunterricht.",
+  "lang": "de",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FDF6EA",
+  "theme_color": "#FDF6EA",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

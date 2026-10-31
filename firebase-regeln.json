@@ -1,0 +1,268 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "ergebnisse": {
+      ".read": false,
+      ".write": false,
+      "$eintrag": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['zeit','zutaten','kategorien'])",
+        "zeit": {
+          ".validate": "newData.isNumber() && newData.val() >= 1700000000000 && newData.val() <= now + 300000"
+        },
+        "klasse": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "eigene": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "zutaten": {
+          ".validate": "newData.hasChildren()",
+          "geld": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "villa": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "handy": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "schmuck": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "gaming": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "essen": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "konzert": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "neues": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "weltreise": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "pokal": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "hochzeit": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "beerdigung": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "familie": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "freundin": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "haustier": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "verliebt": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "kinder": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "gesundheit": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "frieden": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "demokratie": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "selbst": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "dank": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "zufried": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "geduld": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "mut": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "bescheidenheit": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "ruhe": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "aussehen": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "klugheit": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "clique": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "draussen": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "grosszuegigkeit": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          },
+          "$sonstige": {
+            ".validate": false
+          }
+        },
+        "kategorien": {
+          ".validate": "newData.hasChildren(['reichtum','erlebnisse','gemeinschaft','innen'])",
+          "reichtum": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 96"
+          },
+          "erlebnisse": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 96"
+          },
+          "gemeinschaft": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 96"
+          },
+          "innen": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 96"
+          },
+          "$sonstige": {
+            ".validate": false
+          }
+        },
+        "$sonstiges": {
+          ".validate": false
+        }
+      }
+    },
+    "statistik": {
+      ".read": true,
+      "global": {
+        "gesamt": {
+          ".write": "newData.exists()",
+          ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 1 && newData.val() <= (data.exists() ? data.val() : 0) + 1 && newData.parent().child('einheiten').val() >= (data.parent().child('einheiten').exists() ? data.parent().child('einheiten').val() : 0) + 3"
+        },
+        "einheiten": {
+          ".write": "newData.exists()",
+          ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 3 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().child('gesamt').val() == (data.parent().child('gesamt').exists() ? data.parent().child('gesamt').val() : 0) + 1"
+        },
+        "eigene": {
+          ".write": "newData.exists()",
+          ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 1 && newData.parent().child('gesamt').val() == (data.parent().child('gesamt').exists() ? data.parent().child('gesamt').val() : 0) + 1"
+        },
+        "aktualisiert": {
+          ".write": "newData.exists()",
+          ".validate": "newData.isNumber() && newData.parent().child('gesamt').val() == (data.parent().child('gesamt').exists() ? data.parent().child('gesamt').val() : 0) + 1"
+        },
+        "kategorien": {
+          "reichtum": {
+            ".write": "newData.exists()",
+            ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().parent().child('gesamt').val() == (data.parent().parent().child('gesamt').exists() ? data.parent().parent().child('gesamt').val() : 0) + 1"
+          },
+          "erlebnisse": {
+            ".write": "newData.exists()",
+            ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().parent().child('gesamt').val() == (data.parent().parent().child('gesamt').exists() ? data.parent().parent().child('gesamt').val() : 0) + 1"
+          },
+          "gemeinschaft": {
+            ".write": "newData.exists()",
+            ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().parent().child('gesamt').val() == (data.parent().parent().child('gesamt').exists() ? data.parent().parent().child('gesamt').val() : 0) + 1"
+          },
+          "innen": {
+            ".write": "newData.exists()",
+            ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().parent().child('gesamt').val() == (data.parent().parent().child('gesamt').exists() ? data.parent().parent().child('gesamt').val() : 0) + 1"
+          },
+          "$sonstige": {
+            ".validate": false
+          }
+        },
+        "zutaten": {
+          "$zutat": {
+            "anzahl": {
+              ".write": "newData.exists()",
+              ".validate": "$zutat.matches(/^(geld|villa|handy|schmuck|gaming|essen|konzert|neues|weltreise|pokal|hochzeit|beerdigung|familie|freundin|haustier|verliebt|kinder|gesundheit|frieden|demokratie|selbst|dank|zufried|geduld|mut|bescheidenheit|ruhe|aussehen|klugheit|clique|draussen|grosszuegigkeit)$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 1 && newData.val() <= (data.exists() ? data.val() : 0) + 1 && newData.parent().parent().parent().child('gesamt').val() == (data.parent().parent().parent().child('gesamt').exists() ? data.parent().parent().parent().child('gesamt').val() : 0) + 1"
+            },
+            "summe": {
+              ".write": "newData.exists()",
+              ".validate": "$zutat.matches(/^(geld|villa|handy|schmuck|gaming|essen|konzert|neues|weltreise|pokal|hochzeit|beerdigung|familie|freundin|haustier|verliebt|kinder|gesundheit|frieden|demokratie|selbst|dank|zufried|geduld|mut|bescheidenheit|ruhe|aussehen|klugheit|clique|draussen|grosszuegigkeit)$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 1 && newData.val() <= (data.exists() ? data.val() : 0) + 3 && newData.parent().parent().parent().child('gesamt').val() == (data.parent().parent().parent().child('gesamt').exists() ? data.parent().parent().parent().child('gesamt').val() : 0) + 1"
+            },
+            "$sonstige": {
+              ".validate": false
+            }
+          }
+        },
+        "$sonstiges": {
+          ".validate": false
+        }
+      },
+      "klassen": {
+        "$code": {
+          "gesamt": {
+            ".write": "newData.exists()",
+            ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 1 && newData.val() <= (data.exists() ? data.val() : 0) + 1 && newData.parent().child('einheiten').val() >= (data.parent().child('einheiten').exists() ? data.parent().child('einheiten').val() : 0) + 3"
+          },
+          "einheiten": {
+            ".write": "newData.exists()",
+            ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 3 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().child('gesamt').val() == (data.parent().child('gesamt').exists() ? data.parent().child('gesamt').val() : 0) + 1"
+          },
+          "eigene": {
+            ".write": "newData.exists()",
+            ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 1 && newData.parent().child('gesamt').val() == (data.parent().child('gesamt').exists() ? data.parent().child('gesamt').val() : 0) + 1"
+          },
+          "aktualisiert": {
+            ".write": "newData.exists()",
+            ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && newData.isNumber() && newData.parent().child('gesamt').val() == (data.parent().child('gesamt').exists() ? data.parent().child('gesamt').val() : 0) + 1"
+          },
+          "kategorien": {
+            "reichtum": {
+              ".write": "newData.exists()",
+              ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().parent().child('gesamt').val() == (data.parent().parent().child('gesamt').exists() ? data.parent().parent().child('gesamt').val() : 0) + 1"
+            },
+            "erlebnisse": {
+              ".write": "newData.exists()",
+              ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().parent().child('gesamt').val() == (data.parent().parent().child('gesamt').exists() ? data.parent().parent().child('gesamt').val() : 0) + 1"
+            },
+            "gemeinschaft": {
+              ".write": "newData.exists()",
+              ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().parent().child('gesamt').val() == (data.parent().parent().child('gesamt').exists() ? data.parent().parent().child('gesamt').val() : 0) + 1"
+            },
+            "innen": {
+              ".write": "newData.exists()",
+              ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 0 && newData.val() <= (data.exists() ? data.val() : 0) + 24 && newData.parent().parent().child('gesamt').val() == (data.parent().parent().child('gesamt').exists() ? data.parent().parent().child('gesamt').val() : 0) + 1"
+            },
+            "$sonstige": {
+              ".validate": false
+            }
+          },
+          "zutaten": {
+            "$zutat": {
+              "anzahl": {
+                ".write": "newData.exists()",
+                ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && $zutat.matches(/^(geld|villa|handy|schmuck|gaming|essen|konzert|neues|weltreise|pokal|hochzeit|beerdigung|familie|freundin|haustier|verliebt|kinder|gesundheit|frieden|demokratie|selbst|dank|zufried|geduld|mut|bescheidenheit|ruhe|aussehen|klugheit|clique|draussen|grosszuegigkeit)$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 1 && newData.val() <= (data.exists() ? data.val() : 0) + 1 && newData.parent().parent().parent().child('gesamt').val() == (data.parent().parent().parent().child('gesamt').exists() ? data.parent().parent().parent().child('gesamt').val() : 0) + 1"
+              },
+              "summe": {
+                ".write": "newData.exists()",
+                ".validate": "$code.matches(/^[A-Z0-9_-]{2,20}$/) && $zutat.matches(/^(geld|villa|handy|schmuck|gaming|essen|konzert|neues|weltreise|pokal|hochzeit|beerdigung|familie|freundin|haustier|verliebt|kinder|gesundheit|frieden|demokratie|selbst|dank|zufried|geduld|mut|bescheidenheit|ruhe|aussehen|klugheit|clique|draussen|grosszuegigkeit)$/) && newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) + 1 && newData.val() <= (data.exists() ? data.val() : 0) + 3 && newData.parent().parent().parent().child('gesamt').val() == (data.parent().parent().parent().child('gesamt').exists() ? data.parent().parent().parent().child('gesamt').val() : 0) + 1"
+              },
+              "$sonstige": {
+                ".validate": false
+              }
+            }
+          },
+          "$sonstiges": {
+            ".validate": false
+          }
+        }
+      },
+      "$sonstiges": {
+        ".validate": false
+      }
+    }
+  }
+}

@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<!-- Sicherheitsregel: Die Seite darf nur mit der eigenen Datenbank sprechen und keinen fremden Code laden.
+     Wer DATENBANK_URL einträgt, muss dieselbe Adresse hier unter connect-src eintragen (statt 'none'). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Glückselixier – nach al-Ghazālī</title>
+<meta name="theme-color" content="#FDF6EA">
+<meta name="description" content="Braue dein persönliches Glückselixier – eine Werkstatt der Tugenden nach al-Ghazālī für den Philosophieunterricht.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    /* Flächen */
+    --bg:#FDF6EA;          /* warmes Cremeweiß */
+    --bg-tief:#F6EBD9;     /* leicht abgesetzte Bänder */
+    --karte:#FFFFFF;
+    --linie:#EADCC4;
+    --linie-stark:#D9C3A2;
+
+    /* Schrift – warmes Sepia, abgeleitet aus der Tinte der Handschrift */
+    --text:#3A2E22;
+    --text-2:#7A6A57;
+
+    /* Akzent */
+    --akzent:#7B5EA7;
+    --akzent-dunkel:#654B8C;
+    --akzent-zart:#F2ECFA;
+
+    /* Kategorien */
+    --c-reichtum:#B98526;
+    --c-erlebnisse:#CE6A59;
+    --c-gemeinschaft:#3C8B7B;
+    --c-innen:#7B5EA7;
+
+    --radius:16px;
+    --schatten:0 1px 2px rgba(58,49,52,.05), 0 4px 16px rgba(58,49,52,.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{font-size:100%;}
+  body{
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:var(--bg); color:var(--text);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-top:60px;
+  }
+
+  /* ---------- Icons ---------- */
+  .ic{
+    width:1.15em; height:1.15em; flex-shrink:0;
+    fill:none; stroke:currentColor; stroke-width:1.7;
+    stroke-linecap:round; stroke-linejoin:round;
+    vertical-align:-.2em;
+  }
+  .ic-voll{fill:currentColor; stroke:none;}
+
+  /* ---------- Grundelemente ---------- */
+  .screen{max-width:1000px; margin:0 auto; padding:34px 20px 30px;}
+  .versteckt{display:none;}
+
+  h1{font-size:1.85rem; font-weight:700; letter-spacing:-.01em; text-align:center;}
+  h1 .ic{width:1em; height:1em; color:var(--akzent);}
+  .subtitle{text-align:center; color:var(--text-2); margin:8px auto 26px; max-width:640px; font-size:1rem;}
+
+  .karte{
+    background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+    padding:22px 24px; margin-bottom:16px; box-shadow:var(--schatten);
+  }
+  .karte h2{
+    font-size:1.05rem; font-weight:700; margin-bottom:8px;
+    display:flex; align-items:center; gap:9px;
+  }
+  .karte h2 .ic{color:var(--akzent); width:1.25em; height:1.25em;}
+  .karte p{color:var(--text-2); font-size:.97rem;}
+  .karte p b, .karte p strong{color:var(--text);}
+  .hinweis{color:var(--text-2); font-size:.88rem;}
+
+  /* ---------- Porträt ---------- */
+  .mit-portraet{display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;}
+  .mit-portraet .text{flex:1; min-width:240px;}
+  .portraet{width:164px; flex-shrink:0; text-align:center; margin:0;}
+  .portraet img{
+    width:164px; height:auto; display:block; border-radius:4px;
+    border:1px solid var(--linie-stark);
+    box-shadow:0 3px 14px rgba(58,49,52,.18);
+  }
+  .portraet figcaption{
+    font-size:.76rem; color:var(--text-2); margin-top:9px; line-height:1.45;
+  }
+  .portraet figcaption b{color:var(--text); display:block; font-size:.82rem;}
+  @media(max-width:560px){
+    .portraet{width:100%;}
+    .portraet img{margin:0 auto; width:min(200px, 60%);}
+  }
+
+  .trenner{
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    color:var(--linie-stark); margin:26px 0;
+  }
+  .trenner::before, .trenner::after{content:""; height:1px; width:72px; background:var(--linie-stark);}
+  .trenner .ic{width:19px; height:19px; color:#C08A4A; stroke-width:1.2;}
+
+  /* ---------- Formulare ---------- */
+  label{display:block; color:var(--text-2); font-size:.9rem; margin-bottom:6px;}
+  label b{color:var(--text);}
+  input[type=text]{
+    font-family:inherit; font-size:1rem; width:100%; padding:11px 14px;
+    border-radius:10px; border:1px solid var(--linie-stark);
+    background:#FFFDF9; color:var(--text);
+  }
+  input[type=text]:focus{outline:2px solid var(--akzent); outline-offset:1px; border-color:transparent;}
+  input[type=text]::placeholder{color:#B2A6AB;}
+  input[type=text]:disabled{background:var(--bg-tief); color:var(--text-2);}
+
+  button{font-family:inherit; cursor:pointer; border:none; border-radius:10px; transition:background .18s, transform .12s, box-shadow .18s;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 26px; font-size:1rem; font-weight:600;
+    background:var(--akzent); color:#fff;
+  }
+  .btn:hover{background:var(--akzent-dunkel);}
+  .btn:disabled{background:#CFC4DC; color:#fff; cursor:not-allowed;}
+  .btn-2{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:10px 20px; font-size:.95rem; font-weight:600;
+    background:transparent; color:var(--akzent); border:1px solid var(--akzent);
+  }
+  .btn-2:hover{background:var(--akzent-zart);}
+  .btn-text{
+    background:none; color:var(--text-2); text-decoration:underline; font-size:.93rem; padding:10px 14px;
+  }
+  .btn-text:hover{color:var(--text);}
+  .klassencode-knopf{padding:6px 0 0; font-size:.85rem;}
+  #klassencode-hinweis:empty{display:none;}
+  #klassencode-hinweis{margin-top:6px;}
+
+  /* ---------- Statusleiste ---------- */
+  #topbar{
+    position:fixed; top:0; left:0; right:0; z-index:30;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linie);
+    height:60px; display:flex; align-items:center; gap:16px;
+    padding:0 18px;
+  }
+  .marke{display:flex; align-items:center; gap:9px; font-weight:700; font-size:1rem; white-space:nowrap;}
+  .marke .ic{width:22px; height:22px; color:var(--akzent);}
+  .marke span{display:none;}
+  @media(min-width:640px){ .marke span{display:inline;} }
+
+  .status{flex:1; display:flex; align-items:center; gap:14px; justify-content:flex-end; font-size:.9rem; color:var(--text-2);}
+  .status b{color:var(--text); font-variant-numeric:tabular-nums;}
+  .budget{display:flex; align-items:center; gap:9px;}
+  .budget-spur{width:88px; height:7px; border-radius:4px; background:var(--bg-tief); overflow:hidden;}
+  .budget-fuell{height:100%; width:0; background:var(--akzent); border-radius:4px; transition:width .35s ease;}
+  #zutaten-zahl{display:none;}
+  @media(min-width:760px){ #zutaten-zahl{display:inline;} }
+
+  .schrift-regler{display:flex; gap:6px;}
+  .schrift-regler button{
+    width:32px; height:32px; border-radius:8px; font-size:14px; font-weight:600;
+    background:var(--bg-tief); color:var(--text); border:1px solid var(--linie);
+  }
+  .schrift-regler button:hover{background:var(--akzent-zart); border-color:var(--akzent);}
+  #sprachwahl{
+    height:32px; border-radius:8px; font-size:13px; font-weight:600; padding:0 4px;
+    background:var(--bg-tief); color:var(--text); border:1px solid var(--linie); max-width:96px;
+  }
+  /* Schmale Bildschirme: alles in eine Zeile, Sprachwahl nicht abschneiden */
+  .budget > span{white-space:nowrap;}
+  @media(max-width:480px){
+    #topbar{gap:10px; padding:0 10px;}
+    .status{gap:8px;}
+    .budget-spur{display:none;}
+    .schrift-regler{gap:4px;}
+    .schrift-regler button{width:30px;}
+    #sprachwahl{max-width:84px; font-size:12px;}
+  }
+
+  /* ---------- Regale ---------- */
+  .regal{margin-bottom:34px;}
+  .regal-kopf{display:flex; align-items:center; gap:11px; margin-bottom:4px;}
+  /* Regalkopf als Kartusche – nach dem Vorbild der Schriftfelder der Handschrift */
+  .regal-punkt{
+    width:38px; height:38px; border-radius:11px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--k-zart); color:var(--k);
+    box-shadow:inset 0 0 0 1px var(--k-rand);
+  }
+  .regal-kopf h2{
+    position:relative; padding-left:0;
+  }
+  .regal-punkt .ic{width:21px; height:21px;}
+  .regal-kopf h2{font-size:1.15rem; font-weight:700;}
+  .regal-sub{color:var(--text-2); font-size:.9rem; margin:0 0 14px 49px;}
+
+  .zutaten{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px;}
+  .zutat{
+    background:var(--karte); border:1.5px solid var(--linie); border-radius:14px;
+    padding:16px 14px 12px; text-align:center; position:relative; cursor:pointer;
+    box-shadow:var(--schatten);
+    transition:border-color .18s, transform .12s, box-shadow .18s;
+  }
+  .zutat:hover{transform:translateY(-2px); border-color:var(--k); box-shadow:0 6px 20px rgba(58,49,52,.09);}
+  .zutat.gewaehlt{border-color:var(--k); background:var(--k-zart);}
+
+  .medaillon{
+    width:62px; height:62px; margin:0 auto 10px; border-radius:50%;
+    background:var(--k-zart); color:var(--k);
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--k-rand);
+    /* zweiter, feiner Ring – die Handschrift zeigt konzentrische Ringe */
+    box-shadow:0 0 0 3px var(--karte), 0 0 0 4px var(--k-rand);
+    transition:background .2s;
+  }
+  .zutat.gewaehlt .medaillon{box-shadow:0 0 0 3px var(--k-zart), 0 0 0 4px var(--k-rand);}
+  .zutat.gewaehlt .medaillon{background:#fff;}
+  .medaillon .ic{width:30px; height:30px; stroke-width:1.6; transition:transform .28s ease;}
+
+  .z-name{font-weight:700; font-size:.97rem; line-height:1.3;}
+  .z-desc{font-size:.83rem; color:var(--text-2); margin-top:4px; min-height:2.4em;}
+
+  .haken{
+    position:absolute; top:10px; right:10px; width:22px; height:22px; border-radius:50%;
+    background:var(--k); color:#fff; display:none; align-items:center; justify-content:center;
+  }
+  .haken .ic{width:13px; height:13px; stroke-width:2.6;}
+  .zutat.gewaehlt .haken{display:flex;}
+
+  .menge-badge{
+    position:absolute; top:10px; left:10px;
+    min-width:24px; height:24px; padding:0 6px; border-radius:12px;
+    background:var(--k); color:#fff;
+    display:none; align-items:center; justify-content:center;
+    font-weight:700; font-size:.82rem;
+  }
+  .zutat.gewaehlt .menge-badge{display:flex;}
+
+  .dosis{margin-top:12px; padding-top:10px; border-top:1px dashed var(--linie);}
+  .dosis input[type=range]{
+    -webkit-appearance:none; appearance:none; display:block;
+    width:100%; height:6px; border-radius:3px; cursor:pointer; margin:4px 0 3px;
+    background:var(--linie); outline:none;
+  }
+  .dosis input[type=range]:focus-visible{outline:2px solid var(--akzent); outline-offset:3px;}
+  .dosis input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:19px; height:19px; border-radius:50%;
+    background:#fff; border:2.5px solid var(--k);
+    box-shadow:0 1px 3px rgba(58,49,52,.25); cursor:pointer;
+  }
+  .dosis input[type=range]::-moz-range-thumb{
+    width:15px; height:15px; border-radius:50%;
+    background:#fff; border:2.5px solid var(--k);
+    box-shadow:0 1px 3px rgba(58,49,52,.25); cursor:pointer;
+  }
+  .dosis-skala{display:flex; justify-content:space-between; font-size:.72rem; color:var(--text-2); padding:0 2px;}
+
+  /* ---------- Aktionsleiste ---------- */
+  .aktionsleiste{
+    position:sticky; bottom:0; z-index:20;
+    background:rgba(253,246,234,.95); backdrop-filter:blur(8px);
+    border-top:1px solid var(--linie);
+    margin:0 -20px; padding:14px 20px; text-align:center;
+  }
+  .aktionsleiste .hinweis{margin-bottom:9px;}
+
+  /* ---------- Kessel ---------- */
+  #kessel-wrap{text-align:center; padding:16px 0 10px;}
+  #kessel-svg{width:min(300px,74vw);}
+  @keyframes blubb{0%{transform:translateY(0) scale(1); opacity:.85;} 100%{transform:translateY(-42px) scale(.35); opacity:0;}}
+  .bubble{animation:blubb 1.7s infinite ease-in;}
+  .bubble.b2{animation-delay:.55s;} .bubble.b3{animation-delay:1.1s;}
+  @keyframes ruehren{0%,100%{transform:rotate(-7deg);} 50%{transform:rotate(7deg);}}
+  #loeffel{animation:ruehren 1.9s infinite ease-in-out; transform-origin:170px 40px;}
+  @keyframes dampfen{0%,100%{opacity:.25; transform:translateY(0);} 50%{opacity:.6; transform:translateY(-6px);}}
+  #dampf{animation:dampfen 2.4s infinite ease-in-out;}
+  #brau-status{
+    font-size:1.02rem; color:var(--text-2); min-height:1.8em; margin-top:12px;
+    display:flex; align-items:center; justify-content:center; gap:9px;
+  }
+  #brau-status .ic{color:var(--akzent);}
+
+  /* ---------- Urkunde ---------- */
+  .urkunde{
+    background:#fff; border:1px solid var(--linie-stark); border-radius:var(--radius);
+    padding:34px 38px; box-shadow:var(--schatten); margin-bottom:16px;
+    position:relative; overflow:hidden;
+  }
+  .urkunde::before{content:""; position:absolute; top:0; left:0; right:0; height:5px;
+    background:linear-gradient(90deg, var(--akzent) 0%, var(--akzent) 62%, #C08A4A 62%, #C08A4A 100%);}
+  .u-kopf{text-align:center; padding-bottom:16px; border-bottom:1px solid var(--linie); margin-bottom:18px;}
+  .u-kopf .u-marke{
+    font-size:.75rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--text-2); margin-bottom:8px;
+  }
+  .u-kopf h2{font-size:1.55rem; font-weight:700; letter-spacing:-.01em;}
+  .u-kopf .u-brauer{color:var(--text-2); font-size:.95rem; margin-top:6px;}
+
+  .u-zutat{display:flex; gap:13px; padding:11px 0; border-bottom:1px solid #F5EFE4;}
+  .u-zutat:last-of-type{border-bottom:none;}
+  .u-ikon{
+    width:38px; height:38px; border-radius:10px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--k-zart); color:var(--k);
+  }
+  .u-ikon .ic{width:20px; height:20px;}
+  .u-zutat .uz-kopf{font-weight:700; font-size:.97rem;}
+  .u-zutat .uz-menge{color:var(--k); font-weight:700;}
+  .u-zutat .uz-wirkung{font-size:.89rem; color:var(--text-2); margin-top:2px;}
+  /* i-Knopf auf den Kacheln: erst sichtbar, wenn gebraut wurde (body.nach-brauen),
+     damit al-Ghazālīs Urteil die eigene Wahl nicht lenkt (Dreischritt: erst wählen, dann reflektieren). */
+  .z-i{display:none; align-items:center; justify-content:center; width:1.45em; height:1.45em; margin-left:6px;
+    border-radius:50%; border:1px solid var(--akzent); background:var(--karte); color:var(--akzent);
+    font-family:Georgia, serif; font-style:italic; font-weight:700; font-size:.85rem; line-height:1; vertical-align:.1em; padding:0;}
+  body.nach-brauen .z-i{display:inline-flex;}
+  .z-i[aria-expanded="true"]{background:var(--akzent); color:#fff;}
+  .z-ghazali{margin-top:8px; padding:8px 10px; text-align:left; font-size:.84rem; line-height:1.45; color:var(--text);
+    background:var(--akzent-zart); border-left:3px solid var(--akzent); border-radius:6px; cursor:auto;}
+  .z-ghazali b{color:var(--akzent-dunkel);}
+
+  .u-mix{margin-top:20px;}
+  .u-mix .m-titel{font-size:.85rem; color:var(--text-2); margin-bottom:6px;}
+  .mix-balken{height:12px; border-radius:6px; overflow:hidden; display:flex; background:var(--bg-tief);}
+  .mix-aussen{background:#D9A857;}
+  .mix-innen{background:var(--akzent);}
+  .u-rest{margin-top:10px; font-size:.9rem; color:var(--text-2);}
+  .u-rest b{color:var(--text);}
+  .mix-legende{display:flex; justify-content:space-between; font-size:.8rem; color:var(--text-2); margin-top:5px;}
+
+  .u-balance{
+    margin-top:16px; padding:14px 16px; background:var(--bg); border-radius:12px;
+    font-size:.93rem; color:var(--text-2); border:1px solid var(--linie);
+  }
+  .u-balance b{color:var(--text);}
+  .u-frage{
+    margin-top:14px; padding:14px 16px; border-radius:12px;
+    background:var(--akzent-zart); font-size:.95rem;
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .u-frage .ic{color:var(--akzent); margin-top:.15em;}
+  #u-frage-inhalt{flex:1;}
+  .wahl-knoepfe{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center;}
+  .wahl-knopf{padding:7px 14px; font-size:.9rem; background:var(--karte);}
+  .begruendung-label{margin:10px 0 4px; color:var(--text);}
+  #inp-begruendung{width:100%; font:inherit; font-size:.95rem; padding:10px 12px; border:1px solid var(--linie-stark);
+    border-radius:10px; background:var(--karte); color:var(--text); resize:vertical;}
+  #inp-begruendung:focus{outline:2px solid var(--akzent); outline-offset:1px;}
+  .u-begruendung{margin:0 0 8px; font-style:italic;}
+  .wahl-aendern{padding:6px 0 0; font-size:.85rem;}
+
+  /* ---------- Empirie ---------- */
+  .emp-kat{margin:16px 0 6px; font-size:.9rem; font-weight:700;}
+  .emp-reihe{display:flex; align-items:center; gap:10px; margin:5px 0;}
+  .emp-label{width:76px; font-size:.85rem; color:var(--text-2); text-align:right; flex-shrink:0;}
+  .emp-spur{flex:1; background:var(--bg-tief); border-radius:5px; height:18px; overflow:hidden;}
+  .emp-balken{
+    height:100%; border-radius:5px; transition:width .7s ease; min-width:3px;
+    display:flex; align-items:center; justify-content:flex-end; padding-right:7px;
+    font-size:.73rem; color:#fff; font-weight:700;
+  }
+  .emp-ich{background:var(--akzent);}
+  .emp-klasse{background:#5B8FC7;}
+  .emp-alle{background:#B7A9C6;}
+  .emp-details{margin-top:18px; border-top:1px solid var(--linie); padding-top:12px;}
+  .emp-details summary{
+    cursor:pointer; color:var(--akzent); font-size:.95rem; font-weight:600;
+    display:flex; align-items:center; gap:8px; list-style:none;
+  }
+  .emp-details summary::-webkit-details-marker{display:none;}
+  .emp-details summary:hover{color:var(--akzent-dunkel);}
+  .rang-name{width:158px; font-size:.85rem; text-align:left; display:flex; align-items:center; gap:7px; flex-shrink:0;}
+  .rang-name .ic{width:15px; height:15px;}
+  .rang-wert{width:96px; font-size:.82rem; color:var(--text-2); flex-shrink:0;}
+
+  .typisch{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+  .typ-zutat{
+    background:var(--bg); border:1px solid var(--linie); border-radius:12px;
+    padding:11px 13px; text-align:center; min-width:104px;
+  }
+  .typ-zutat .ic{width:22px; height:22px; color:var(--k);}
+  .typ-name{font-size:.83rem; font-weight:600; margin-top:5px;}
+  .typ-dosis{font-size:.76rem; color:var(--text-2);}
+
+  /* ---------- Diskussion ---------- */
+  .disk ol{margin:6px 0 0 20px;}
+  .disk li{margin-bottom:9px; font-size:.95rem; color:var(--text-2);}
+  .disk li::marker{color:var(--akzent); font-weight:700;}
+
+  .aktionen{text-align:center; margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+  /* ---------- Datenschutz ---------- */
+  #datenschutz-banner{
+    position:fixed; bottom:0; left:0; right:0; z-index:50; display:none;
+    background:#fff; border-top:1px solid var(--linie-stark);
+    padding:14px 18px; box-shadow:0 -4px 20px rgba(58,49,52,.1);
+  }
+  .db-inhalt{
+    max-width:940px; margin:0 auto; display:flex; align-items:center;
+    gap:16px; flex-wrap:wrap; justify-content:center;
+  }
+  .db-inhalt p{font-size:.89rem; color:var(--text-2); flex:1; min-width:250px;}
+  .db-inhalt p b{color:var(--text);}
+  .db-inhalt a{color:var(--akzent);}
+  .fusszeile{
+    max-width:1000px; margin:0 auto; padding:6px 20px 46px;
+    color:var(--text-2); font-size:.85rem;
+  }
+  .fusszeile summary{
+    cursor:pointer; color:var(--text-2); display:flex; align-items:center; gap:7px;
+    list-style:none; font-weight:600;
+  }
+  .fusszeile summary::-webkit-details-marker{display:none;}
+  .fusszeile summary:hover{color:var(--text);}
+  .fusszeile ul{margin:10px 0 0 18px;}
+  .fusszeile li{margin-bottom:6px;}
+  .fusszeile details{margin-bottom:12px;}
+  .fusszeile a{color:var(--akzent);}
+  .imp-block{margin-top:10px; line-height:1.6;}
+  .imp-block b{color:var(--text);}
+
+  /* ---------- Hinweis (statt blockierender Dialoge) ---------- */
+  #hinweis{
+    position:fixed; left:50%; bottom:26px; z-index:60;
+    transform:translateX(-50%) translateY(14px);
+    background:#3A3134; color:#fff; padding:13px 22px; border-radius:12px;
+    font-size:.95rem; line-height:1.4; text-align:center;
+    max-width:min(520px, 90vw);
+    box-shadow:0 8px 28px rgba(58,49,52,.28);
+    opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  #hinweis.sichtbar{opacity:1; transform:translateX(-50%) translateY(0);}
+  @keyframes wackeln{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-3px);} 75%{transform:translateX(3px);}
+  }
+  #punkte.warnung{color:#C0392B; display:inline-block; animation:wackeln .3s ease;}
+
+  /* ---------- Animation ---------- */
+  @keyframes pop{0%{transform:scale(1.4);} 100%{transform:scale(1);}}
+  .pop{animation:pop .26s ease-out;}
+  .menge-badge.pop{display:flex; animation:pop .26s ease-out;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- Druck ---------- */
+  /* Druck: nur die Urkunde, auf eine A4-Seite.
+     Alles andere wird entfernt (nicht nur unsichtbar gemacht – sonst entstehen leere Seiten).
+     Die Icon-Sammlung (svg ganz oben im body) muss sichtbar bleiben, sonst fehlen die Icons. */
+  @media print{
+    @page{size:A4; margin:12mm 14mm;}
+    html{font-size:92%;}
+    body{background:#fff !important; padding:0 !important;}
+    #topbar, #hinweis, #datenschutz-banner, .fusszeile, .screen:not(#s-urkunde){display:none !important;}
+    #s-urkunde{display:block !important; padding:0; margin:0; max-width:none;}
+    #s-urkunde > :not(.urkunde){display:none !important;}
+    .urkunde{box-shadow:none; border:none; padding:0; margin:0; overflow:visible;}
+    .urkunde::before{display:none;}
+    .urkunde, .urkunde *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .u-kopf{padding-bottom:10px;}
+    .u-zutat{padding:6px 0; break-inside:avoid;}
+    .u-mix{margin-top:12px; break-inside:avoid;}
+    .u-balance, .u-frage{margin-top:10px; padding:10px 14px; break-inside:avoid;}
+    .u-frage:has(.u-wahl){display:none;}
+    .wahl-aendern{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ICON-SET ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <!-- Reichtum -->
+  <symbol id="ic-geld" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10.5v3M18 10.5v3"/></symbol>
+  <symbol id="ic-haus" viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="ic-handy" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.3 5.6h3.4"/><circle cx="12" cy="18.3" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-edelstein" viewBox="0 0 24 24"><path d="M6.5 3.5h11l3.5 5.5-9 12-9-12z"/><path d="M6.5 3.5 9.5 9l2.5-5.5L14.5 9l3-5.5"/><path d="M3 9h18"/></symbol>
+  <symbol id="ic-auto" viewBox="0 0 24 24"><path d="M3 16.5v-3.2l2.2-4.8h13.6L21 13.3v3.2"/><path d="M3 16.5h18"/><circle cx="7.3" cy="16.8" r="1.9"/><circle cx="16.7" cy="16.8" r="1.9"/><path d="M5.8 13h12.4"/></symbol>
+  <symbol id="ic-controller" viewBox="0 0 24 24"><path d="M7.6 8.5h8.8a5.6 5.6 0 0 1 5.5 6.7l-.5 2.4a2.6 2.6 0 0 1-4.6 1.1L15.1 16.6H8.9l-1.7 2.1a2.6 2.6 0 0 1-4.6-1.1l-.5-2.4A5.6 5.6 0 0 1 7.6 8.5z"/><path d="M6 12.6h3.2M7.6 11v3.2"/><circle cx="15.4" cy="12.2" r="1" fill="currentColor" stroke="none"/><circle cx="17.8" cy="14" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-schirm" viewBox="0 0 24 24"><path d="M12 3.2v17.6"/><path d="M12 20.8a2.2 2.2 0 0 0 2.2-2.2"/><path d="M3 11.5a9 9 0 0 1 18 0z"/><path d="M3 11.5c1.5-1.2 3-1.2 4.5 0 1.5-1.2 3-1.2 4.5 0 1.5-1.2 3-1.2 4.5 0 1.5-1.2 3-1.2 4.5 0"/></symbol>
+  <symbol id="ic-shirt" viewBox="0 0 24 24"><path d="M8.2 3.2 4 5.8l1.8 3.9L8 8.6V20.5h8V8.6l2.2 1.1L20 5.8l-4.2-2.6c-.9 1.4-2.2 2.1-3.8 2.1s-2.9-.7-3.8-2.1z"/></symbol>
+  <symbol id="ic-sonnenbrille" viewBox="0 0 24 24"><path d="M2.5 10h19"/><path d="M3.6 10v2a3.4 3.4 0 0 0 6.8 0v-2"/><path d="M13.6 10v2a3.4 3.4 0 0 0 6.8 0v-2"/><path d="M18.6 2.8l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></symbol>
+  <symbol id="ic-kopf-zahnrad" viewBox="0 0 24 24"><path d="M8 21v-3.2c-2.4-1.5-4-4-4-7A7.2 7.2 0 0 1 11.2 3.6c3.8 0 6.8 2.7 7 6.4l1.6 3.1-1.7.6v2.5a1.8 1.8 0 0 1-1.8 1.8h-2V21"/><circle cx="11.4" cy="10.2" r="2"/><path d="M11.4 6.6v1.2M11.4 12.6v1.2M7.8 10.2H9M13.8 10.2H15M8.9 7.7l.8.8M13.1 11.9l.8.8M8.9 12.7l.8-.8M13.1 8.5l.8-.8"/></symbol>
+
+  <!-- Erlebnisse -->
+  <symbol id="ic-besteck" viewBox="0 0 24 24"><path d="M7 3v5.5a2 2 0 0 1-4 0V3"/><path d="M5 8.5V21"/><path d="M18.5 3c-2 1.6-2.6 3.4-2.6 5.2 0 1.4.9 2.3 2.6 2.6"/><path d="M18.5 10.8V21"/><path d="M11.5 3v18"/></symbol>
+  <symbol id="ic-note" viewBox="0 0 24 24"><path d="M9 18V5.2l10-2V16"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="16.6" cy="16" r="2.6"/><path d="M9 9.2l10-2"/></symbol>
+  <symbol id="ic-kompass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6z"/></symbol>
+  <symbol id="ic-fallschirm" viewBox="0 0 24 24"><path d="M2.8 12a9.2 9.2 0 0 1 18.4 0"/><path d="M2.8 12c2.3 0 3.5 1.6 3.5 1.6S7.4 12 9.7 12s3.5 1.6 3.5 1.6S14.4 12 16.7 12s3.5 0 4.5 0"/><path d="M6.6 13.4 12 20.4l5.4-7"/><path d="M12 20.4v1.2"/></symbol>
+  <symbol id="ic-globus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
+  <symbol id="ic-pokal" viewBox="0 0 24 24"><path d="M8 3.5h8v5.2a4 4 0 0 1-8 0z"/><path d="M8 5H5.4a3 3 0 0 0 2.9 3.6"/><path d="M16 5h2.6a3 3 0 0 1-2.9 3.6"/><path d="M12 12.7v3.6"/><path d="M9.3 20.5h5.4l-.6-4.2H9.9z"/></symbol>
+  <symbol id="ic-ringe" viewBox="0 0 24 24"><circle cx="9" cy="14.5" r="5.4"/><circle cx="15" cy="14.5" r="5.4"/><path d="M15 6.2 16.4 3.6 17.8 6.2 16.4 7.6z"/></symbol>
+  <symbol id="ic-kerze" viewBox="0 0 24 24"><rect x="9" y="9.5" width="6" height="10.5" rx="1.2"/><path d="M6.8 20h10.4"/><path d="M12 9.5V7.6"/><path d="M12 2.6c1.7 1.7 2.4 2.7 2.4 3.8a2.4 2.4 0 0 1-4.8 0c0-1.1.7-2.1 2.4-3.8z"/></symbol>
+  <symbol id="ic-berge" viewBox="0 0 24 24"><path d="M2.5 19.5 9 10.2l4 5.4 2.6-3.3 5.9 7.2z"/><circle cx="17.4" cy="5.8" r="2.3"/></symbol>
+
+  <!-- Gemeinschaft -->
+  <symbol id="ic-haus-herz" viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8"/><path d="M12 17.6 9.5 15.2a1.6 1.6 0 0 1 2.5-2 1.6 1.6 0 0 1 2.5 2z"/></symbol>
+  <symbol id="ic-freunde" viewBox="0 0 24 24"><circle cx="8.6" cy="7.6" r="3"/><path d="M3.2 20c0-3.3 2.4-5.4 5.4-5.4s5.4 2.1 5.4 5.4"/><circle cx="17.2" cy="9.2" r="2.4"/><path d="M14.8 20c0-2.5 1-4.2 3.4-4.2 1.5 0 2.6.7 3.2 1.9"/></symbol>
+  <symbol id="ic-pfote" viewBox="0 0 24 24"><circle cx="6.4" cy="11" r="2" fill="currentColor" stroke="none"/><circle cx="9.9" cy="7.2" r="2" fill="currentColor" stroke="none"/><circle cx="14.1" cy="7.2" r="2" fill="currentColor" stroke="none"/><circle cx="17.6" cy="11" r="2" fill="currentColor" stroke="none"/><path d="M12 12.4c2.9 0 5 2 5 4.3S14.7 21 12 21s-5-1.7-5-4.3 2.1-4.3 5-4.3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-herz-pfeil" viewBox="0 0 24 24"><path d="M12 20.2 5.7 14a4.1 4.1 0 0 1 6.3-5.2A4.1 4.1 0 0 1 18.3 14z"/><path d="M3 4.5 8.5 10"/><path d="M3 8V4.5H6.5"/></symbol>
+  <symbol id="ic-kinderwagen" viewBox="0 0 24 24"><path d="M8.8 13a5.3 5.3 0 0 1 10.6 0z"/><path d="M4 4h1.9c.9 0 1.6.6 1.8 1.4L8.8 13"/><path d="M7 13h13"/><circle cx="11" cy="18.4" r="1.9"/><circle cx="17.6" cy="18.4" r="1.9"/><path d="M10.4 13.6l.6 2.9M18.2 13.6l-.6 2.9"/></symbol>
+  <symbol id="ic-hand-herz" viewBox="0 0 24 24"><path d="M12 10.6 9.9 8.6a1.5 1.5 0 0 1 2.1-2 1.5 1.5 0 0 1 2.1 2z"/><path d="M4 14.6c0-1 .8-1.8 1.8-1.8h2.4L12 14.2l3.8-1.4h2.4c1 0 1.8.8 1.8 1.8 0 2.9-3.7 5.4-8 5.4s-8-2.5-8-5.4z"/></symbol>
+  <symbol id="ic-frieden" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 12 5.6 18.4"/><path d="M12 12l6.4 6.4"/></symbol>
+  <symbol id="ic-wahlurne" viewBox="0 0 24 24"><path d="M3.4 11.4h17.2v9.2H3.4z"/><path d="M8 11.4V8.8h8v2.6"/><path d="M9.6 8.8V3.6h5v5.2"/><path d="M10.8 6.2 12 7.4l2.1-2.4"/></symbol>
+  <symbol id="ic-gruppe" viewBox="0 0 24 24"><circle cx="8.6" cy="5.6" r="2"/><circle cx="15.4" cy="5.6" r="2"/><circle cx="5" cy="11" r="2.2"/><circle cx="12" cy="10.4" r="2.2"/><circle cx="19" cy="11" r="2.2"/><path d="M1.6 20c0-2.8 1.4-4.6 3.4-4.6s3.4 1.8 3.4 4.6M8.6 20c0-2.9 1.4-4.9 3.4-4.9s3.4 2 3.4 4.9M15.6 20c0-2.8 1.4-4.6 3.4-4.6s3.4 1.8 3.4 4.6"/></symbol>
+
+  <!-- Innere Schätze -->
+  <symbol id="ic-spiegel" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="6.2" ry="7"/><path d="M12 16v5.2"/><path d="M9.2 21.2h5.6"/><path d="M9.4 7a4 4 0 0 1 2.8-1.6"/></symbol>
+  <symbol id="ic-haende" viewBox="0 0 24 24"><path d="M12 14.4v6.2"/><path d="M12 14.4c-1.6-3-3-4.3-5-4.3-1.4 0-2.4.9-2.4 2.2 0 2.6 2.6 5.4 7.4 6.9"/><path d="M12 14.4c1.6-3 3-4.3 5-4.3 1.4 0 2.4.9 2.4 2.2 0 2.6-2.6 5.4-7.4 6.9"/><path d="M12 3.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="ic-waage" viewBox="0 0 24 24"><path d="M12 4v16.4"/><path d="M6.4 20.4h11.2"/><path d="M3.6 8h16.8"/><path d="M12 8 9.4 4.8"/><path d="M3.6 8 1.4 13.2a2.8 2.8 0 0 0 4.4 0z"/><path d="M20.4 8l2.2 5.2a2.8 2.8 0 0 1-4.4 0z"/></symbol>
+  <symbol id="ic-sanduhr" viewBox="0 0 24 24"><path d="M6.4 3h11.2"/><path d="M6.4 21h11.2"/><path d="M7.6 3v3.2c0 2 4.4 4.2 4.4 5.8s-4.4 3.8-4.4 5.8V21"/><path d="M16.4 3v3.2c0 2-4.4 4.2-4.4 5.8s4.4 3.8 4.4 5.8V21"/></symbol>
+  <symbol id="ic-schild" viewBox="0 0 24 24"><path d="M12 3.2 19.4 6v6c0 4.4-3.1 7.7-7.4 9.2C7.7 19.7 4.6 16.4 4.6 12V6z"/><path d="M9.4 12.2l1.8 1.8 3.4-3.6"/></symbol>
+  <symbol id="ic-verbeugung" viewBox="0 0 24 24"><circle cx="14.5" cy="7" r="3"/><path d="M5.5 20c.4-4.6 3-7.9 6.8-9.6"/><path d="M8.2 14.2l4.6 2.8"/><path d="M4 21.5h7"/></symbol>
+  <symbol id="ic-apfel" viewBox="0 0 24 24"><path d="M12 8.4c-1.1-.9-2.4-1.4-3.7-1.4C5.4 7 3.3 9.5 3.3 13c0 3.8 2.5 7.7 4.9 7.7 1.1 0 2.1-.6 3.8-.6s2.7.6 3.8.6c2.4 0 4.9-3.9 4.9-7.7 0-3.5-2.1-6-4.9-6-1.3 0-2.6.5-3.8 1.4z"/><path d="M12 8.4V5.2"/><path d="M12 5.6c1.6 0 3.1-1.1 3.6-2.6-1.9-.3-3.3.8-3.6 2.6z"/></symbol>
+  <symbol id="ic-herz-puls" viewBox="0 0 24 24"><path d="M12 20.2 5.7 14a4.1 4.1 0 0 1 6.3-5.2A4.1 4.1 0 0 1 18.3 14z"/><path d="M6.6 13.4h2.6l1.4-2.4 1.8 4 1.4-2.4h2.6"/></symbol>
+  <symbol id="ic-mond" viewBox="0 0 24 24"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/><path d="M17.6 3.4l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></symbol>
+  <symbol id="ic-geschenk" viewBox="0 0 24 24"><rect x="4.2" y="10.4" width="15.6" height="10" rx="1"/><path d="M3 7h18v3.4H3z"/><path d="M12 7v13.4"/><path d="M12 7C10.9 4.4 7.6 3.4 7 5.4 6.6 6.6 9.6 7 12 7c2.4 0 5.4-.4 5-1.6-.6-2-3.9-1-5 1.6z"/></symbol>
+
+  <!-- Regale -->
+  <symbol id="ic-muenzen" viewBox="0 0 24 24"><ellipse cx="12" cy="6.4" rx="7.2" ry="3"/><path d="M4.8 6.4v4.8c0 1.7 3.2 3 7.2 3s7.2-1.3 7.2-3V6.4"/><path d="M4.8 11.2V16c0 1.7 3.2 3 7.2 3s7.2-1.3 7.2-3v-4.8"/></symbol>
+  <symbol id="ic-ballon" viewBox="0 0 24 24"><path d="M12 2.6a6.4 6.4 0 0 0-6.4 6.4c0 3.6 3.4 6.4 4.6 7.6h3.6c1.2-1.2 4.6-4 4.6-7.6A6.4 6.4 0 0 0 12 2.6z"/><path d="M12 2.6c-2 2.2-2.8 4.4-2.8 6.4s.8 4.2 2.8 6.4c2-2.2 2.8-4.4 2.8-6.4s-.8-4.2-2.8-6.4z"/><path d="M10.2 16.6h3.6v4.2h-3.6z"/></symbol>
+  <symbol id="ic-menschen" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6.6 19c0-3.4 2.4-5.6 5.4-5.6s5.4 2.2 5.4 5.6"/><circle cx="4.6" cy="9.6" r="2.1"/><path d="M1.4 17.6c0-2.4 1.2-4 3.2-4"/><circle cx="19.4" cy="9.6" r="2.1"/><path d="M22.6 17.6c0-2.4-1.2-4-3.2-4"/></symbol>
+  <symbol id="ic-funkeln" viewBox="0 0 24 24"><path d="M12 2.8l2.3 6.1 6.1 2.3-6.1 2.3L12 19.6l-2.3-6.1-6.1-2.3 6.1-2.3z"/><path d="M18.6 17.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+
+  <!-- Oberfläche -->
+  <symbol id="ic-kolben" viewBox="0 0 24 24"><path d="M9.4 3h5.2"/><path d="M10.4 3v6.4L5.6 17a4 4 0 0 0 3.4 6h6a4 4 0 0 0 3.4-6l-4.8-7.6V3"/><path d="M7.6 14.6h8.8"/></symbol>
+  <symbol id="ic-diagramm" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.4" height="5"/><rect x="13.4" y="8" width="3.4" height="9"/></symbol>
+  <symbol id="ic-lupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/></symbol>
+  <symbol id="ic-sprechblase" viewBox="0 0 24 24"><path d="M20.5 12.4c0 4.1-3.8 7.4-8.5 7.4-1 0-2-.15-2.9-.43L4 21l1.3-3.6c-1.1-1.3-1.8-3-1.8-4.9C3.5 8.3 7.3 5 12 5s8.5 3.3 8.5 7.4z"/></symbol>
+  <symbol id="ic-drucker" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="ic-schloss" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/></symbol>
+  <symbol id="ic-pfeil-runter" viewBox="0 0 24 24"><path d="M12 4.5v14"/><path d="M6 13l6 6 6-6"/></symbol>
+  <symbol id="ic-rosette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="4.6" r="2.1"/><circle cx="12" cy="19.4" r="2.1"/><circle cx="4.6" cy="12" r="2.1"/><circle cx="19.4" cy="12" r="2.1"/><circle cx="6.8" cy="6.8" r="1.7"/><circle cx="17.2" cy="6.8" r="1.7"/><circle cx="6.8" cy="17.2" r="1.7"/><circle cx="17.2" cy="17.2" r="1.7"/></symbol>
+  <symbol id="ic-feder" viewBox="0 0 24 24"><path d="M3.5 20.5 9 15"/><path d="M20.5 3.5C11 4.5 6.5 9 6.5 15.5c0 .7.1 1.4.3 2 .6.2 1.3.3 2 .3C15.3 17.8 19.8 13 20.5 3.5z"/></symbol>
+</defs></svg>
+
+<!-- ================= STATUSLEISTE ================= -->
+<div id="topbar">
+  <div class="marke"><svg class="ic"><use href="#ic-kolben"/></svg><span data-t="marke">Glückselixier</span></div>
+  <div class="status">
+    <div class="budget" title="Verbrauchte Einheiten" data-t-title="budget_title">
+      <span data-t="budget"><b id="punkte">15</b> Einheiten frei</span>
+      <div class="budget-spur"><div class="budget-fuell" id="budget-fuell"></div></div>
+    </div>
+    <span id="zutaten-zahl" data-t="zaehler"><b id="zaehler">0</b>/8 Zutaten</span>
+    <div class="schrift-regler">
+      <button onclick="schriftAendern(-1)" aria-label="Schrift verkleinern" title="Schrift verkleinern" data-t-aria="schrift_klein" data-t-title="schrift_klein">A−</button>
+      <button onclick="schriftAendern(1)" aria-label="Schrift vergrößern" title="Schrift vergrößern" data-t-aria="schrift_gross" data-t-title="schrift_gross">A+</button>
+    </div>
+    <select id="sprachwahl" onchange="setzeSprache(this.value)" aria-label="Sprache · Language" title="Sprache · Language"></select>
+  </div>
+</div>
+
+<div id="hinweis" role="status" aria-live="polite"></div>
+
+<!-- ================= START ================= -->
+<section class="screen" id="s-start">
+  <h1><svg class="ic"><use href="#ic-kolben"/></svg> <span data-t="h1">Mein Glückselixier</span></h1>
+  <p class="subtitle" data-t="untertitel">Ich mach mich glücklich? – eine Werkstatt der Tugenden nach al-Ghazālīs „Elixier der Glückseligkeit“</p>
+
+  <div class="karte">
+    <h2><svg class="ic"><use href="#ic-feder"/></svg> <span data-t="worum">Worum geht es?</span></h2>
+    <div class="mit-portraet">
+      <figure class="portraet">
+        <img src="kimiya.jpg" data-t-alt="bild_alt" alt="Verzierte Titelseite einer persischen Handschrift des Kimiyā-yi saʿādat">
+        <figcaption data-t="bild_unterschrift"><b>Kimiyā-yi saʿādat</b>Das Elixier der Glückseligkeit –<br>persische Abschrift von 1308</figcaption>
+      </figure>
+      <div class="text">
+        <p data-t="einfuehrung">Was macht uns eigentlich glücklich? Das ist eine der ältesten Fragen der Philosophie, und auch
+        der islamische Theologe, Philosoph und Mystiker <b>Abu-Hamid al-Ghazālī</b> (1058–1111) hat sie
+        gestellt. Der Titel seines Buches „Das Elixier der Glückseligkeit“ verrät schon, wie er das wahre
+        Glück verstand. Ein Elixier war in der Alchemie eine Mischung aus verschiedenen Zutaten – und
+        zugleich das Mittel, das unedles Metall in Gold verwandelt. Genauso, sagt Ghazālī, könne der
+        Mensch sein <b>Herz</b> verwandeln.
+        <b>Welche Zutaten bräuchte dein Elixier dafür?</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="karte">
+    <h2><svg class="ic"><use href="#ic-muenzen"/></svg> <span data-t="sofunktionierts">So funktioniert es</span></h2>
+    <p data-t="anleitung">In der Vorratskammer stehen vier Regale mit Glückszutaten: <b>Ich</b>, <b>Ich und die anderen</b>,
+    <b>Ich in der Welt</b> – und al-Ghazālīs Regal mit den <b>inneren Schätzen</b>.
+    Wähle <b>4 bis 8 Zutaten</b> und bestimme mit dem Schieberegler die Dosis: <b>0 bis 3 Einheiten</b>
+    pro Zutat. Aber Achtung: Du hast nur <b>15 Einheiten</b> insgesamt – für alles reicht es nicht.
+    Du musst abwägen, was dir wirklich wichtig ist!</p>
+  </div>
+
+  <div class="karte">
+    <label for="inp-brauer" data-t="label_brauer">Dein Name (für die Urkunde – bleibt auf diesem Gerät)</label>
+    <input type="text" id="inp-brauer" data-t-ph="ph_brauer" placeholder="z. B. Ilyas" maxlength="40">
+    <div style="height:16px"></div>
+    <label for="inp-klasse" data-t="label_klasse">Klassencode (von deiner Lehrkraft, z. B. 7B-K4Q9 – für den Klassenvergleich)</label>
+    <input type="text" id="inp-klasse" data-t-ph="ph_klasse" placeholder="leer lassen, wenn keiner genannt wurde" maxlength="20">
+    <button type="button" class="btn-text klassencode-knopf" onclick="erzeugeKlassencode()" data-t="knopf_klassencode">Für Lehrkräfte: Klassencode erzeugen</button>
+    <p class="hinweis" id="klassencode-hinweis" aria-live="polite"></p>
+  </div>
+
+  <div class="trenner"><svg class="ic"><use href="#ic-rosette"/></svg></div>
+</section>
+
+<!-- ================= REGALE ================= -->
+<section class="screen" id="s-brauen">
+  <h1 data-t="vorrat_h1">Die Vorratskammer</h1>
+  <p class="subtitle" data-t="vorrat_untertitel">Wähle 4–8 Glückszutaten und dosiere sie mit dem Schieber (0–3 Einheiten).
+  Insgesamt hast du nur 15 Einheiten – wäge ab!</p>
+  <div id="regale"></div>
+
+  <div class="karte" id="karte-eigene">
+    <h2><svg class="ic"><use href="#ic-funkeln"/></svg> <span data-t="fehlt">Fehlt etwas?</span></h2>
+    <p style="margin-bottom:12px;" data-t="eigene_text">Erfinde eine eigene Zutat – sie kostet immer <b>3 Einheiten</b>.</p>
+    <label for="inp-eigene" data-t="label_eigene">Name deiner Zutat</label>
+    <input type="text" id="inp-eigene" data-t-ph="ph_eigene" placeholder="z. B. Eine gute Note bekommen" maxlength="40">
+    <div style="margin-top:12px; text-align:center;">
+      <button class="btn-2" id="btn-eigene" onclick="eigeneHinzufuegen()">
+        <svg class="ic"><use href="#ic-plus"/></svg><span id="btn-eigene-text" data-t="eigene_knopf">In den Kessel (3 Einheiten)</span>
+      </button>
+      <div id="eigene-anzeige" class="hinweis" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div class="karte" id="karte-name">
+    <label for="inp-name" data-t="label_name">Gib deinem Elixier einen Namen</label>
+    <input type="text" id="inp-name" data-t-ph="ph_name" placeholder="z. B. Trank der guten Tage" maxlength="60">
+  </div>
+
+  <div class="aktionsleiste">
+    <div class="hinweis" data-t="mindestens">Mindestens 4, höchstens 8 Zutaten – dann kann gebraut werden.</div>
+    <button class="btn" id="btn-brauen" disabled onclick="starteBrauen()">
+      <svg class="ic"><use href="#ic-kolben"/></svg> <span data-t="brauen">Elixier brauen</span>
+    </button>
+  </div>
+</section>
+
+<!-- ================= KESSEL ================= -->
+<section class="screen versteckt" id="s-kessel">
+  <h1 data-t="kessel_h1">Es braut sich etwas zusammen …</h1>
+  <div id="kessel-wrap">
+    <svg id="kessel-svg" viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg">
+      <ellipse id="dampf" cx="170" cy="78" rx="58" ry="16" fill="#7B5EA7" opacity=".3"/>
+      <g id="loeffel"><rect x="165" y="28" width="7" height="122" rx="3.5" fill="#B98526"/><ellipse cx="168.5" cy="150" rx="17" ry="9" fill="#D9A857"/></g>
+      <path d="M60 140 Q60 120 90 118 L250 118 Q280 120 280 140 L272 230 Q268 285 170 288 Q72 285 68 230 Z" fill="#FFFFFF" stroke="#DFCDB2" stroke-width="3"/>
+      <ellipse id="brau-fluessigkeit" cx="170" cy="141" rx="102" ry="19" fill="#7B5EA7"/>
+      <circle class="bubble" cx="140" cy="138" r="6" fill="#FFFFFF" opacity=".75"/>
+      <circle class="bubble b2" cx="180" cy="140" r="4.5" fill="#FFFFFF" opacity=".75"/>
+      <circle class="bubble b3" cx="210" cy="137" r="5" fill="#FFFFFF" opacity=".75"/>
+      <path d="M100 290 L82 312 M240 290 L258 312 M170 290 L170 314" stroke="#DFCDB2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M124 304 Q170 318 216 304" stroke="#CE6A59" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M138 300 Q152 282 147 302 M188 302 Q203 280 198 300" stroke="#D9A857" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p id="brau-status"></p>
+  </div>
+</section>
+
+<!-- ================= URKUNDE ================= -->
+<section class="screen versteckt" id="s-urkunde">
+  <div class="urkunde" id="urkunde"></div>
+
+  <div class="karte" id="empirie-card">
+    <h2><svg class="ic"><use href="#ic-diagramm"/></svg> <span data-t="andere">So haben andere gebraut</span></h2>
+    <p class="hinweis" style="margin-bottom:12px;" data-t="andere_text">Anteil der Einheiten pro Regal – du im Vergleich zu deiner Klasse und allen bisherigen Alchemist*innen. Alle Daten sind anonym.</p>
+    <div id="empirie">Vergleichsdaten werden geladen …</div>
+  </div>
+
+  <div class="karte disk">
+    <h2><svg class="ic"><use href="#ic-sprechblase"/></svg> <span data-t="gespraech">Für das Gespräch in der Klasse</span></h2>
+    <ol data-t="gespraech_fragen">
+      <li>Vergleicht eure Elixiere: Aus welchem Regal stammen die meisten Zutaten – und was sagt das darüber, wo ihr euer Glück sucht?</li>
+      <li>Hat jemand nur aus einem einzigen Regal gewählt? Würde dieses Elixier dauerhaft glücklich machen?</li>
+      <li>Al-Ghazālī würde sagen: Besitz, Erlebnisse und sogar die Menschen um dich herum sind Proviant für den Weg – wichtig, aber nicht das Ziel. Höher stellt er die inneren Schätze. Stimmt ihr ihm zu? Und gibt es eine Zutat, bei der ihr widersprecht?</li>
+      <li>Gibt es Zutaten, die in zu großer Dosis unglücklich machen können?</li>
+      <li>Was würdest du in das Elixier eines Menschen mischen, der dir wichtig ist – und weißt du, was ihn glücklich macht?</li>
+    </ol>
+  </div>
+
+  <div class="aktionen">
+    <button class="btn" onclick="window.print()"><svg class="ic"><use href="#ic-drucker"/></svg> <span data-t="drucken">Urkunde drucken</span></button>
+    <button class="btn-text" onclick="neuStarten()" data-t="neu">Neues Elixier brauen</button>
+  </div>
+</section>
+
+<!-- ================= DATENSCHUTZ ================= -->
+<div id="datenschutz-banner">
+  <div class="db-inhalt">
+    <p data-t="banner">Diese Seite nutzt <b>keine Cookies</b> und kein Tracking. Beim Brauen werden nur
+    <b>anonyme</b> Zutaten-Daten (nie dein Name) für den Klassenvergleich gespeichert.
+    <a href="#datenschutz-info" onclick="datenschutzDetails()">Mehr erfahren</a></p>
+    <button class="btn" onclick="datenschutzOk()" data-t="banner_ok">Alles klar</button>
+  </div>
+</div>
+
+<footer class="fusszeile">
+  <details id="impressum">
+    <summary><svg class="ic"><use href="#ic-feder"/></svg> <span data-t="impressum">Impressum</span></summary>
+    <!-- ANPASSEN: Wer die App selbst veröffentlicht, trägt hier die eigenen Angaben ein. -->
+    <p class="imp-block"><b>Angaben gemäß § 5 DDG</b></p>
+    <p class="imp-block">[Name]<br>[Anschrift]</p>
+    <p class="imp-block">E-Mail: [E-Mail-Adresse]</p>
+    <p class="imp-block">
+      Dieses Angebot ist ein privates Unterrichtsprojekt. Es ist unabhängig, werbefrei
+      und verfolgt keine kommerziellen Zwecke.
+    </p>
+    <p class="imp-block"><b>Haftung für Inhalte</b> – Als Diensteanbieter bin ich nach § 7 Abs. 1 DDG
+      für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach
+      §§ 8 bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder
+      gespeicherte fremde Informationen zu überwachen. Sobald mir Rechtsverstöße bekannt werden,
+      entferne ich die entsprechenden Inhalte umgehend.</p>
+    <p class="imp-block"><b>Haftung für Links</b> – Diese Seite enthält Verweise auf externe
+      Webseiten Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte verlinkter
+      Seiten ist stets deren Anbieter verantwortlich. Zum Zeitpunkt der Verlinkung waren keine
+      Rechtsverstöße erkennbar. Werden mir Rechtsverletzungen bekannt, entferne ich die Verweise
+      umgehend.</p>
+    <p class="imp-block"><b>Bildnachweis</b> – Titelseite aus <i>Kimiyā-yi saʿādat</i>,
+      persische Abschrift von 1308, Bibliothèque nationale de France; via Wikimedia Commons,
+      gemeinfrei.</p>
+    <p class="imp-block"><b>Lizenz</b> – Konzeption und Inhalte: Eymen Khamassi. Die Texte stehen als
+      Open Educational Resource unter der Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de"
+      rel="noopener">Creative Commons BY 4.0</a>, der Programmcode unter der MIT-Lizenz. Sie dürfen unter Angabe
+      der Herkunft weiterverwendet und bearbeitet werden. Namensnennung: „Glückselixier – Eymen Khamassi, CC BY 4.0“.
+      Quelltext: <a href="https://github.com/tahafut/glueckselixier" rel="noopener">github.com/tahafut/glueckselixier</a></p>
+  </details>
+
+  <details id="datenschutz-info">
+    <summary><svg class="ic"><use href="#ic-schloss"/></svg> <span data-t="datenschutz">Datenschutz</span></summary>
+    <ul data-t="datenschutz_liste">
+      <li>Diese Seite setzt <b>keine Cookies</b>, nutzt kein Tracking, lädt keine externen Schriftarten und zeigt keine Werbung.</li>
+      <li>Auf deinem Gerät gespeichert (localStorage): deine gewählte Schriftgröße, deine gewählte Sprache und die Bestätigung dieses Hinweises. Dein Name für die Urkunde verlässt dein Gerät nie.</li>
+      <li>Beim Brauen werden <b>anonym</b> übermittelt: gewählte Zutaten mit Dosierung, ggf. der Klassencode und der Name einer selbst erfundenen Zutat. Diese Daten dienen nur dem Vergleich („So haben andere gebraut“).</li>
+      <!-- ANPASSEN: Die folgenden Punkte an die eigene Datenbank und das eigene Hosting anpassen (auch die englische Fassung in TEXTE.en.datenschutz_liste). -->
+      <li>Gespeichert werden die Daten in einer Firebase Realtime Database (Google Ireland Ltd.), Serverstandort [Region]. Beim Abruf verarbeitet Google technisch bedingt deine IP-Adresse.</li>
+      <li>Gehostet wird die Seite bei [Anbieter, Serverstandort]. Beim Aufruf verarbeitet der Anbieter technisch bedingt deine IP-Adresse.</li>
+      <li>Die Betreiberin/der Betreiber der Seite kann die gesammelten Vergleichsdaten jederzeit vollständig löschen.</li>
+      <li><b>Verantwortlich</b> im Sinne der DSGVO: [Name, E-Mail-Adresse]. Bei Fragen zu den Daten oder für Löschwünsche genügt eine formlose E-Mail.</li>
+    </ul>
+  </details>
+</footer>
+
+<script>
+// ================= DATENBANK (Firebase Realtime Database) =================
+// URL der eigenen Firebase Realtime Database – ohne Schrägstrich am Ende.
+const DATENBANK_URL = ""; // Eigene Firebase-Adresse eintragen, siehe ANLEITUNG-datenbank.md. Leer = Klassenvergleich aus, es wird nichts gesendet.
+// ==========================================================================
+
+// ================= DATEN =================
+const REGALE = [
+  { id:"reichtum", art:"aussen", ikon:"ic-muenzen", hex:"#B98526", zart:"#FAF1DF", rand:"#EEDFBE",
+    schild:"Ich", sub:"Was ich bin und habe",
+    zutaten:[
+      { id:"geld", icon:"ic-geld", name:"Geld", desc:"Mehr Geld, als du ausgeben kannst.",
+        wirkung:"Du kannst dir kaufen, was du möchtest, und sparst die Zeit, die andere für die Arbeit aufbringen müssen.",
+        frage:"Was würdest du tun, wenn du nie arbeiten müsstest – und wie lange macht das glücklich?" },
+      { id:"handy", icon:"ic-handy", name:"Handy", desc:"Immer online und nie etwas verpassen.",
+        wirkung:"Du bist mit den Menschen verbunden, die dich interessieren.",
+        frage:"Wärst du unglücklicher, wenn du eine Woche offline wärst?" },
+      { id:"gaming", icon:"ic-controller", name:"Gaming-Setup", desc:"Konsole, PC und alle Spiele, die du willst.",
+        wirkung:"Du hast einen Ort, an dem du Abenteuer erlebst und abschalten kannst.",
+        frage:"Macht ein Sieg im Spiel genauso glücklich wie ein Erfolg im echten Leben?" },
+      { id:"schmuck", icon:"ic-edelstein", name:"Schmuck & Golduhr", desc:"Etwas tragen, um das dich alle beneiden.",
+        wirkung:"Andere sehen auf den ersten Blick, dass du besonders bist.",
+        frage:"Würde dich dein Schmuck auch glücklich machen, wenn ihn niemand sehen könnte?" },
+      { id:"villa", icon:"ic-haus", name:"Villa mit Pool", desc:"So viel Platz, dass dir nie die Decke auf den Kopf fällt.",
+        wirkung:"Du hast Platz für dich und für alle, die du einlädst.",
+        frage:"Warum würde dich ein Leben in einer kleinen Wohnung unglücklich machen?" },
+      { id:"gesundheit", icon:"ic-apfel", name:"Gesundheit", desc:"Fit sein und dich in deinem Körper wohlfühlen.",
+        wirkung:"Dein Körper und dein Geist machen mit, wenn du etwas vorhast.",
+        frage:"Kann man glücklich sein, wenn man krank ist?" },
+      { id:"aussehen", icon:"ic-sonnenbrille", name:"Gut aussehen", desc:"So aussehen, wie du gern aussehen würdest.",
+        wirkung:"Menschen reagieren positiv auf dich – auch dein Crush.",
+        frage:"Wärst du auch glücklich, wenn du keine Komplimente für dein gutes Aussehen erhalten würdest?" },
+      { id:"klugheit", icon:"ic-kopf-zahnrad", name:"Klugheit", desc:"Schnell verstehen, ohne lange zu brauchen.",
+        wirkung:"Du verstehst schneller als andere, was zu tun ist.",
+        frage:"Sind kluge Menschen glücklicher – oder sehen sie nur mehr Probleme?" }
+    ]},
+  { id:"gemeinschaft", art:"aussen", ikon:"ic-menschen", hex:"#3C8B7B", zart:"#E9F4F1", rand:"#CDE5DF",
+    schild:"Ich und die anderen", sub:"Menschen, mit denen ich lebe",
+    zutaten:[
+      { id:"familie", icon:"ic-haus-herz", name:"Familie", desc:"Dazugehören, ohne sich beweisen zu müssen.",
+        wirkung:"Du hast Menschen, die dich immer lieben, egal was du tust.",
+        frage:"Kann man ohne Familie glücklich sein – und was müsste dann an ihre Stelle treten?" },
+      { id:"freundin", icon:"ic-freunde", name:"Beste*r Freund*in", desc:"Jemand, der dich kennt, wie du wirklich bist.",
+        wirkung:"Du hast jemanden, dem du alles erzählen kannst.",
+        frage:"Macht dich eine Freundschaft glücklich, weil sie dir etwas bringt – oder einfach, weil es diesen Menschen gibt?" },
+      { id:"clique", icon:"ic-gruppe", name:"Clique", desc:"Eine Gruppe, in der du selbstverständlich dazugehörst.",
+        wirkung:"Du bist nicht nur zu zweit, sondern Teil von vielen.",
+        frage:"Macht Dazugehören glücklich, wenn man sich dafür verstellen muss?" },
+      { id:"haustier", icon:"ic-pfote", name:"Haustiere", desc:"Zuneigung ohne Worte und ohne Urteil.",
+        wirkung:"Jemand freut sich jeden Tag, wenn du nach Hause kommst.",
+        frage:"Kann ein Tier dich glücklich machen – oder nur weniger einsam?" },
+      { id:"verliebt", icon:"ic-herz-pfeil", name:"Verliebt sein", desc:"An jemanden denken, sobald du aufwachst.",
+        wirkung:"Du denkst an jemanden und musst dauernd lächeln.",
+        frage:"Ist Verliebtsein Glück – auch wenn du nicht weißt, ob es erwidert wird?" },
+      { id:"kinder", icon:"ic-kinderwagen", name:"Eigene Kinder", desc:"Selbst für jemanden verantwortlich sein.",
+        wirkung:"Du bist für jemanden da, der dich braucht.",
+        frage:"Kann etwas glücklich machen, von dem man weiß, dass es auch viele Entbehrungen bedeutet?" },
+      { id:"hochzeit", icon:"ic-ringe", name:"(Eigene) Hochzeit", desc:"Der Tag, an dem man Ja sagt – vor allen, die einem wichtig sind.",
+        wirkung:"Du feierst mit allen, die dir wichtig sind, dass ihr zusammengehört.",
+        frage:"Macht der eine große Tag glücklich – oder das gemeinsame Leben danach?" },
+      { id:"beerdigung", icon:"ic-kerze", name:"Beerdigung", desc:"Abschied nehmen von jemandem, den du liebst.",
+        wirkung:"Du bist mit deiner Trauer nicht allein.",
+        frage:"Kann der Gedanke an den Tod uns lehren, glücklicher zu leben?" }
+    ]},
+  { id:"erlebnisse", art:"aussen", ikon:"ic-ballon", hex:"#CE6A59", zart:"#FCEDE9", rand:"#F3D6CE",
+    schild:"Ich in der Welt", sub:"Was die Welt mir bietet",
+    zutaten:[
+      { id:"essen", icon:"ic-besteck", name:"Etwas Leckeres essen", desc:"Das Lieblingsgericht, wenn es am besten schmeckt.",
+        wirkung:"Mhmmm. Einfach genießen.",
+        frage:"Würde dich dein Lieblingsessen noch glücklich machen, wenn du es jeden Tag äßest?" },
+      { id:"konzert", icon:"ic-note", name:"Konzert & Party", desc:"Lieblingsmusik live, tanzen, zusammen laut sein.",
+        wirkung:"Du erlebst Stunden, in denen alle dasselbe fühlen.",
+        frage:"Würde dich ein Konzert auch glücklich machen, wenn du ganz allein dort wärst?" },
+      { id:"neues", icon:"ic-kompass", name:"Neues ausprobieren", desc:"Zum ersten Mal etwas tun – egal was.",
+        wirkung:"Du lernst etwas über dich, das du vorher nicht wusstest.",
+        frage:"Macht Neues glücklich – oder nur so lange, bis es nicht mehr neu ist?" },
+      { id:"draussen", icon:"ic-berge", name:"Draußen sein", desc:"Wald, Wasser, Himmel – ohne Dach über dir.",
+        wirkung:"Du staunst über die Natur und freust dich an allem, was um dich herum wächst und lebt.",
+        frage:"Kann ein Spaziergang glücklich machen, obwohl man dabei nichts erreicht?" },
+      { id:"weltreise", icon:"ic-globus", name:"Weltreise", desc:"Ferne Länder und Kulturen entdecken.",
+        wirkung:"Du siehst, wie andere Menschen leben, und nimmst Bilder mit, die bleiben.",
+        frage:"Muss man weit wegfahren, um glücklich zu sein?" },
+      { id:"pokal", icon:"ic-pokal", name:"Pokal gewinnen", desc:"Der große Sieg, das Ziel erreicht.",
+        wirkung:"Deine Anstrengung wird sichtbar belohnt.",
+        frage:"Macht dich der Pokal am nächsten Tag noch genauso glücklich?" },
+      { id:"frieden", icon:"ic-frieden", name:"In Frieden leben", desc:"Leben ohne Krieg und Angst.",
+        wirkung:"Du kannst dein Leben planen, ohne Angst haben zu müssen.",
+        frage:"Kann man glücklich sein, während anderswo Krieg ist?" },
+      { id:"demokratie", icon:"ic-wahlurne", name:"Mitbestimmen", desc:"Mitreden dürfen – zu Hause, in der Klasse, im Land.",
+        wirkung:"Du kannst mitentscheiden, wie es weitergeht.",
+        frage:"Kann man in einem unfreien Land glücklich sein?" }
+    ]},
+  { id:"innen", art:"innen", ikon:"ic-funkeln", hex:"#7B5EA7", zart:"#F2ECFA", rand:"#DDD1EC",
+    schild:"Innere Schätze", sub:"Al-Ghazālīs Regal: Zutaten, die man nicht kaufen kann – nur üben",
+    zutaten:[
+      { id:"selbst", icon:"ic-spiegel", name:"Selbsterkenntnis", desc:"Wissen, was man kann und wer man ist.",
+        wirkung:"Du weißt, woran du arbeiten müsstest.",
+        frage:"Macht es glücklich, sich selbst zu kennen – auch wenn man dabei Schwächen entdeckt?" },
+      { id:"dank", icon:"ic-haende", name:"Dankbarkeit", desc:"Sehen, was man schon hat.",
+        wirkung:"Dir fehlt weniger, ohne dass sich etwas geändert hat.",
+        frage:"Wärst du glücklicher, wenn du mehr hättest – oder wenn du mehr bemerken würdest, was du schon hast?" },
+      { id:"zufried", icon:"ic-waage", name:"Zufriedenheit", desc:"Aufhören können, mehr zu wollen.",
+        wirkung:"Die Gier nach Immer-mehr wird leiser.",
+        frage:"Ist zufrieden sein dasselbe wie glücklich sein?" },
+      { id:"geduld", icon:"ic-sanduhr", name:"Geduld (ṣabr)", desc:"Durchhalten, wenn es schwer wird.",
+        wirkung:"Schwere Zeiten werfen dich nicht so schnell um.",
+        frage:"Kann Warten glücklich machen – oder nur das, worauf man wartet?" },
+      { id:"mut", icon:"ic-schild", name:"Mut", desc:"Sich trauen – auch wenn das Herz klopft.",
+        wirkung:"Dir öffnen sich Türen, die die Angst verschlossen hält.",
+        frage:"Macht Mut glücklich – auch wenn die Sache schiefgeht?" },
+      { id:"grosszuegigkeit", icon:"ic-geschenk", name:"Großzügigkeit", desc:"Gern abgeben, auch wenn du es selbst gebrauchen könntest.",
+        wirkung:"Du musst nicht alles festhalten.",
+        frage:"Macht Schenken glücklicher als Beschenktwerden?" },
+      { id:"bescheidenheit", icon:"ic-verbeugung", name:"Bescheidenheit", desc:"Sich nicht größer machen, als man ist.",
+        wirkung:"Deine Erfolge machen dich nicht zu einem besseren Menschen.",
+        frage:"Macht Angeben glücklich – und wenn ja, wie lange?" },
+      { id:"ruhe", icon:"ic-mond", name:"Innere Ruhe", desc:"Abschalten können, auch wenn noch nicht alles erledigt ist.",
+        wirkung:"Du kommst zur Ruhe, mitten im Trubel.",
+        frage:"Ist Ruhe schon Glück – oder nur eine Pause davon?" }
+    ]}
+];
+
+// Was al-Ghazālī zu den inneren Schätzen sagt (Fassung vom 30.10.2026, nach fachlicher Durchsicht; nur innere Schätze).
+// Erscheint als i-Knopf auf der Kachel, aber erst nach dem Brauen, damit es die Wahl nicht lenkt.
+// Wird nicht übertragen. Keine Zitate, sondern Wiedergabe; Belege im Projekt (claude/I-TEXTE-belege.md).
+const GHAZALI_HINWEISE = {
+  selbst: "Mit ihr beginnt al-Ghazālīs Buch. Wer glücklich werden will, muss zuerst wissen, was in ihm steckt: woher er kommt, wohin er geht und was ihm guttut oder schadet.",
+  dank: "Für al-Ghazālī zeigt sich Dankbarkeit auch darin, wie du andere behandelst: Wer für seine Gesundheit oder seinen Besitz dankbar ist, schaut nicht auf die herab, die weniger haben.",
+  zufried: "Al-Ghazālī warnt: Wer zwei Täler voll Gold hat, will noch ein drittes. Genug ist für ihn, was man wirklich braucht, nicht, was man sich wünscht.",
+  geduld: "Al-Ghazālī nennt Geduld eine bittere Medizin: Sie hilft gegen Gier und gegen Wut. Bitter ist sie, weil man auf etwas verzichtet, das man sofort haben will.",
+  mut: "Bei al-Ghazālī bedeutet Mut etwas anderes, als du vielleicht denkst. Mutig ist für ihn nicht, wer sich traut, sondern wer seine Wut im Griff hat. Wer ihr einfach folgt, wird unbesonnen.",
+  grosszuegigkeit: "Al-Ghazālī schreibt ausführlich gegen den Geiz. Großzügig ist, wer gibt, was es wert ist, gegeben zu werden, ohne geizig zu sein und ohne zu verschwenden. Noch höher stellt er, anderen etwas zu überlassen, das man selbst gebrauchen könnte.",
+  bescheidenheit: "Hochmut ist für al-Ghazālī eine Krankheit, und Demut ist die Heilung: Denk daran, dass du ein Mensch bist wie die, auf die du herabschauen willst.",
+  ruhe: "Al-Ghazālī war ein berühmter Lehrer in Bagdad. Dann merkte er, dass er auch lehrte, um bewundert zu werden, und das ließ ihm keine Ruhe mehr. Zeitweise konnte er nicht einmal sprechen. 1095 verließ er Bagdad und lebte rund zehn Jahre zurückgezogen."
+};
+REGALE.forEach(r => r.zutaten.forEach(z => { if(GHAZALI_HINWEISE[z.id]) z.ghazali = GHAZALI_HINWEISE[z.id]; }));
+
+// Reihenfolge in den Regalen: vom Alltäglichen zum großen Stolperstein am Ende
+const REIHENFOLGE = {
+  reichtum:     ["geld","handy","gaming","schmuck","villa","gesundheit","aussehen","klugheit"],
+  erlebnisse:   ["essen","konzert","neues","draussen","weltreise","pokal","frieden","demokratie"],
+  gemeinschaft: ["familie","freundin","clique","haustier","verliebt","kinder","hochzeit","beerdigung"],
+  innen:        ["selbst","dank","zufried","geduld","mut","grosszuegigkeit","bescheidenheit","ruhe"]
+};
+REGALE.forEach(r => r.zutaten.sort((a,b) => REIHENFOLGE[r.id].indexOf(a.id) - REIHENFOLGE[r.id].indexOf(b.id)));
+
+// ================= SPRACHEN =================
+// Deutsch ist die Quelle: Die deutschen Zutatentexte stehen oben in REGALE, die deutschen
+// Seitentexte im HTML. Für jede weitere Sprache kommen hier die Übersetzungen dazu.
+// Neue Sprache: in SPRACHEN eintragen und je einen Block in TEXTE, REGAL_NAMEN, ZUTATEN_TX und
+// GHAZALI_TX ergänzen. Fehlt ein Text, erscheint die deutsche Fassung.
+// Die Sprache wird nur auf dem Gerät gespeichert und nie gesendet.
+const SPRACHEN = { de: "Deutsch", en: "English" };
+let sprache = "de";
+
+const TEXTE = {
+  de: {
+    titel: "Mein Glückselixier – nach al-Ghazālī",
+    locale: "de-DE",
+    einheiten: n => n === 1 ? "1 Einheit" : n + " Einheiten",
+    einheiten_zahl: x => x + " Einheiten",
+    weiter_regal: s => `Fertig hier – weiter zu ${s}`,
+    weiter_eigene: "Fertig – weiter zur eigenen Zutat",
+    i_aria: n => `Was sagt al-Ghazālī über ${n}?`,
+    i_title: "Was sagt al-Ghazālī dazu?",
+    dosis_aria: n => `Dosis für ${n}`,
+    max_zutaten: m => `Höchstens ${m} Zutaten – ein Elixier braucht Klarheit, nicht Überfluss.`,
+    keine_einheiten: "Keine Einheiten mehr frei. Verringere eine Dosis oder lege eine Zutat zurück.",
+    eigene_name_fehlt: "Gib deiner Zutat zuerst einen Namen.",
+    eigene_zu_teuer: k => `Eine eigene Zutat kostet ${k} Einheiten – so viele hast du nicht mehr übrig.`,
+    eigene_zurueck: "Eigene Zutat zurücknehmen",
+    eigene_im_kessel: (n, k) => `${n} ist im Kessel (${k} Einheiten).`,
+    eigene_knopf: "In den Kessel (3 Einheiten)",
+    kessel_heiss: "Der Kessel wird erhitzt …",
+    hineinruehren: (e, n) => `${e} ${n} hineinrühren …`,
+    geheimzutat: (e, n) => `${e} ${n} – deine Geheimzutat …`,
+    leuchten: "Das Elixier beginnt zu leuchten …",
+    neuer_code: c => `Neuer Code: ${c} – an die Tafel schreiben. Alle aus der Klasse geben genau diesen Code ein.`,
+    laden: "Vergleichsdaten werden geladen …",
+    laden_fehler: "Vergleichsdaten konnten nicht geladen werden.",
+    senden_fehler: f => ` Auch das Senden hat nicht geklappt (${f}).`,
+    in_klasse: k => `in deiner Klasse (${k})`,
+    unter_allen: "unter allen Alchemist*innen",
+    wie_typisch: "Wie typisch ist dein Elixier?",
+    typisch: "Typisch",
+    typisch_wenig: "Deine Wahl ist ausgesprochen eigenwillig – kaum jemand hat dieselben Zutaten genommen. Woran könnte das liegen?",
+    typisch_mittel: "Teils geteilte Favoriten, teils sehr eigene Entscheidungen.",
+    typisch_viel: "Dein Elixier trifft weitgehend den Geschmack der anderen. Ist das ein gutes Zeichen?",
+    eigene_anteil: p => `${p} % haben eine eigene Zutat erfunden – ihnen fehlte also etwas in den Regalen.`,
+    details: "Detail-Auswertung anzeigen",
+    meistgewaehlt: b => `Meistgewählte Zutaten ${b}`,
+    typisches_elixier: b => `Das „typische Elixier“ ${b}`,
+    erstes_elixier: "Du braust das allererste Elixier – die Vergleichswerte wachsen mit jedem weiteren.",
+    datenbasis: (n, d) => `Datenbasis: ${n} Elixiere insgesamt${d}.`,
+    davon_klasse: (n, k) => `, davon ${n} aus deiner Klasse (${k})`,
+    ich: "Ich", klasse: "Klasse", alle: "Alle",
+    klasse_leer: " Für deine Klasse liegen noch keine weiteren Daten vor.",
+    achtung_senden: f => ` <b>Achtung:</b> Dein eigenes Ergebnis konnte nicht gesendet werden (${f}).`,
+    eigene_frage: "Warum macht ausgerechnet diese Zutat dich glücklich – und warum stand sie in keinem Regal?",
+    und: "und",
+    gleichstand: "<b>Du hast mehrere Zutaten gleich stark dosiert.</b> Welche davon ist dir am wichtigsten?",
+    warum_wichtiger: (k, a) => `Warum ist dir ${k} wichtiger als ${a}?`,
+    am_wichtigsten: k => `Am wichtigsten ist mir ${k}, weil`,
+    weil_muster: /^weil(\s+|$)/i,
+    weiter: "Weiter",
+    andere_zutat: "Andere Zutat wählen",
+    frage_zu: x => `<b>Frage für dich</b> – zu ${x}:`,
+    deine_eigene_zu: n => `deiner eigenen Zutat, ${n}`,
+    zitat: q => `„${q}“`,
+    wahl_aendern: "Wahl ändern",
+    meister_allgemein: "Al-Ghazālī würde fragen: Was bleibt in deinem Kessel, wenn sich das ändert, was du hast und erlebst?",
+    meister_eins: a => `Al-Ghazālī würde fragen: Was bleibt in deinem Kessel, wenn ${a} dir eines Tages fehlt?`,
+    meister_zwei: (a, b) => `Al-Ghazālī würde fragen: Was bleibt in deinem Kessel, wenn ${a} und ${b} dir eines Tages fehlen?`,
+    standardname: "Elixier der Glückseligkeit",
+    balance_null_innen: "<b>Hinweis des Meisters:</b> Dein Elixier besteht nur aus äußeren Zutaten – aus Dingen, Erlebnissen und Menschen um dich herum. Al-Ghazālī würde einwenden: Diese Zutaten hast du nicht selbst in der Hand – man kann sie dir geben und wieder wegnehmen. Die Welt ist eine Herberge auf der Reise, kein Zuhause. Was aus dem Regal der inneren Schätze könnte dein Elixier haltbar machen?",
+    balance_nur_innen: "<b>Ein Elixier ganz aus inneren Schätzen!</b> Al-Ghazālī wäre beeindruckt – diese Zutaten kann dir niemand wegnehmen. Aber auch er wusste: Der Mensch lebt <b>in</b> der Welt. Freunde, Erlebnisse und ein sicheres Auskommen sind nicht verboten – sie sind Reiseproviant. Wäre eine Prise davon nicht auch erlaubt?",
+    balance_ausgewogen: "<b>Ein ausgewogenes Elixier!</b> Du mischst äußere Zutaten mit inneren Schätzen. Das trifft, was al-Ghazālī meint: Die Dinge der Welt sind Werkzeuge auf dem Weg – aber die Verwandlung des Herzens macht das Glück haltbar. Dein Elixier könnte lange wirken.",
+    balance_fast: f => `<b>Fast fertig, sagt der Meister:</b> Dein Elixier enthält viele äußere Zutaten und nur wenig aus dem Regal der inneren Schätze. ${f} Vielleicht verträgt dein Rezept einen Löffel mehr von innen.`,
+    u_marke: "Glückselixier · nach al-Ghazālī (1058–1111)",
+    gebraut_von: b => `gebraut von ${b}`,
+    u_eigene: "– deine eigene Zutat",
+    u_eigene_wirkung: "Eine Zutat, die in keinem Regal stand – niemand kennt ihre Wirkung so gut wie du.",
+    mischverhaeltnis: "Mischverhältnis",
+    pz_aussen: p => `${p} % äußere Zutaten`,
+    pz_innen: p => `${p} % innere Schätze`,
+    rest: e => `Du hast ${e} nicht vergeben. Hat dir nichts mehr gefehlt – oder wolltest du dich nicht festlegen?`,
+    frage_staerkste: x => `<b>Frage für dich</b> – deine stärkste Zutat ist ${x}:`,
+    deine_eigene: n => `deine eigene, ${n}`
+  },
+
+  en: {
+    titel: "My Happiness Elixir – after al-Ghazālī",
+    locale: "en-GB",
+    einheiten: n => n === 1 ? "1 unit" : n + " units",
+    einheiten_zahl: x => x + " units",
+    weiter_regal: s => `Done here – on to ${s}`,
+    weiter_eigene: "Done – on to your own ingredient",
+    i_aria: n => `What does al-Ghazālī say about ${n}?`,
+    i_title: "What does al-Ghazālī say?",
+    dosis_aria: n => `Dose of ${n}`,
+    max_zutaten: m => `At most ${m} ingredients – an elixir needs clarity, not excess.`,
+    keine_einheiten: "No units left. Lower a dose or put an ingredient back.",
+    eigene_name_fehlt: "Give your ingredient a name first.",
+    eigene_zu_teuer: k => `Your own ingredient costs ${k} units – you don't have that many left.`,
+    eigene_zurueck: "Take back your own ingredient",
+    eigene_im_kessel: (n, k) => `${n} is in the cauldron (${k} units).`,
+    eigene_knopf: "Into the cauldron (3 units)",
+    kessel_heiss: "The cauldron is heating up …",
+    hineinruehren: (e, n) => `Stirring in ${e} of ${n} …`,
+    geheimzutat: (e, n) => `${e} of ${n} – your secret ingredient …`,
+    leuchten: "The elixir begins to glow …",
+    neuer_code: c => `New code: ${c} – write it on the board. Everyone in the class enters exactly this code.`,
+    laden: "Loading comparison data …",
+    laden_fehler: "The comparison data could not be loaded.",
+    senden_fehler: f => ` Sending didn't work either (${f}).`,
+    in_klasse: k => `in your class (${k})`,
+    unter_allen: "among all alchemists",
+    wie_typisch: "How typical is your elixir?",
+    typisch: "Typical",
+    typisch_wenig: "Your choice is remarkably individual – hardly anyone picked the same ingredients. Why might that be?",
+    typisch_mittel: "Partly shared favourites, partly very personal choices.",
+    typisch_viel: "Your elixir largely matches what the others chose. Is that a good sign?",
+    eigene_anteil: p => `${p} % invented their own ingredient – so something was missing from the shelves for them.`,
+    details: "Show detailed results",
+    meistgewaehlt: b => `Most chosen ingredients ${b}`,
+    typisches_elixier: b => `The “typical elixir” ${b}`,
+    erstes_elixier: "You are brewing the very first elixir – the comparison grows with every new one.",
+    datenbasis: (n, d) => `Based on ${n} elixirs in total${d}.`,
+    davon_klasse: (n, k) => `, ${n} of them from your class (${k})`,
+    ich: "Me", klasse: "Class", alle: "All",
+    klasse_leer: " There is no further data for your class yet.",
+    achtung_senden: f => ` <b>Note:</b> Your own result could not be sent (${f}).`,
+    eigene_frage: "Why does this ingredient of all things make you happy – and why wasn't it on any shelf?",
+    und: "and",
+    gleichstand: "<b>You gave several ingredients the same dose.</b> Which of them matters most to you?",
+    warum_wichtiger: (k, a) => `Why does ${k} matter more to you than ${a}?`,
+    am_wichtigsten: k => `${k} matters most to me because`,
+    weil_muster: /^because(\s+|$)/i,
+    weiter: "Continue",
+    andere_zutat: "Choose another ingredient",
+    frage_zu: x => `<b>A question for you</b> – about ${x}:`,
+    deine_eigene_zu: n => `your own ingredient, ${n}`,
+    zitat: q => `“${q}”`,
+    wahl_aendern: "Change your choice",
+    meister_allgemein: "Al-Ghazālī would ask: What is left in your cauldron if what you have and experience changes?",
+    meister_eins: a => `Al-Ghazālī would ask: What is left in your cauldron if one day ${a} were missing from your life?`,
+    meister_zwei: (a, b) => `Al-Ghazālī would ask: What is left in your cauldron if one day ${a} and ${b} were missing from your life?`,
+    standardname: "Elixir of Happiness",
+    balance_null_innen: "<b>A note from the master:</b> Your elixir is made only of outer ingredients – things, experiences and people around you. Al-Ghazālī would object: these ingredients are not in your own hands – they can be given to you and taken away again. The world is an inn on the journey, not a home. What from the shelf of inner treasures could make your elixir last?",
+    balance_nur_innen: "<b>An elixir made entirely of inner treasures!</b> Al-Ghazālī would be impressed – nobody can take these ingredients away from you. But he knew too: people live <b>in</b> the world. Friends, experiences and a secure living are not forbidden – they are provisions for the journey. Wouldn't a pinch of them be allowed too?",
+    balance_ausgewogen: "<b>A balanced elixir!</b> You mix outer ingredients with inner treasures. That is what al-Ghazālī means: the things of the world are tools on the way – but the transformation of the heart makes happiness last. Your elixir could work for a long time.",
+    balance_fast: f => `<b>Almost done, says the master:</b> Your elixir contains many outer ingredients and only a little from the shelf of inner treasures. ${f} Perhaps your recipe could take another spoonful from within.`,
+    u_marke: "Happiness Elixir · after al-Ghazālī (1058–1111)",
+    gebraut_von: b => `brewed by ${b}`,
+    u_eigene: "– your own ingredient",
+    u_eigene_wirkung: "An ingredient that wasn't on any shelf – nobody knows its effect as well as you do.",
+    mischverhaeltnis: "Mixing ratio",
+    pz_aussen: p => `${p} % outer ingredients`,
+    pz_innen: p => `${p} % inner treasures`,
+    rest: e => `You didn't use ${e}. Was nothing else missing – or did you not want to commit?`,
+    frage_staerkste: x => `<b>A question for you</b> – your strongest ingredient is ${x}:`,
+    deine_eigene: n => `your own, ${n}`,
+
+    // Seitentexte (Schlüssel = data-t im HTML)
+    marke: "Happiness Elixir",
+    budget_title: "Units used",
+    budget: '<b id="punkte">15</b> units left',
+    zaehler: '<b id="zaehler">0</b>/8 ingredients',
+    schrift_klein: "Smaller text",
+    schrift_gross: "Larger text",
+    h1: "My Happiness Elixir",
+    untertitel: "Can I make myself happy? – a workshop of virtues based on al-Ghazālī’s “Alchemy of Happiness”",
+    worum: "What is it about?",
+    bild_alt: "Decorated title page of a Persian manuscript of the Kimiyā-yi saʿādat",
+    bild_unterschrift: "<b>Kimiyā-yi saʿādat</b>The Alchemy of Happiness –<br>Persian copy from 1308",
+    einfuehrung: "What actually makes us happy? It is one of the oldest questions in philosophy, and the Islamic theologian, philosopher and mystic <b>Abu Hamid al-Ghazālī</b> (1058–1111) asked it too. The title of his book already hints at how he understood true happiness. In Persian it is called <i>Kīmiyā-yi saʿādat</i>, in English usually “The Alchemy of Happiness”. In alchemy, an elixir was a mixture of different ingredients – and also the substance that could turn base metal into gold. In the same way, says al-Ghazālī, people can transform their <b>heart</b>. <b>Which ingredients would your elixir need for that?</b>",
+    sofunktionierts: "How it works",
+    anleitung: "The storeroom has four shelves of happiness ingredients: <b>Me</b>, <b>Me and others</b>, <b>Me in the world</b> – and al-Ghazālī’s shelf of <b>inner treasures</b>. Choose <b>4 to 8 ingredients</b> and use the slider to set the dose: <b>0 to 3 units</b> per ingredient. But careful: you only have <b>15 units</b> in total – not enough for everything. You have to weigh up what really matters to you!",
+    label_brauer: "Your name (for the certificate – stays on this device)",
+    ph_brauer: "e.g. Ilyas",
+    label_klasse: "Class code (from your teacher, e.g. 7B-K4Q9 – to compare with your class)",
+    ph_klasse: "leave empty if you weren't given one",
+    knopf_klassencode: "For teachers: create a class code",
+    vorrat_h1: "The storeroom",
+    vorrat_untertitel: "Choose 4–8 happiness ingredients and set the dose with the slider (0–3 units). You only have 15 units in total – weigh things up!",
+    fehlt: "Something missing?",
+    eigene_text: "Invent your own ingredient – it always costs <b>3 units</b>.",
+    label_eigene: "Name of your ingredient",
+    ph_eigene: "e.g. Getting a good mark",
+    label_name: "Give your elixir a name",
+    ph_name: "e.g. Potion of Good Days",
+    mindestens: "At least 4, at most 8 ingredients – then you can brew.",
+    brauen: "Brew elixir",
+    kessel_h1: "Something is brewing …",
+    andere: "How others brewed",
+    andere_text: "Share of units per shelf – you compared with your class and all alchemists so far. All data is anonymous.",
+    gespraech: "For discussion in class",
+    gespraech_fragen: `
+      <li>Compare your elixirs: Which shelf do most of the ingredients come from – and what does that say about where you look for happiness?</li>
+      <li>Did anyone choose from only one shelf? Would that elixir make you happy in the long run?</li>
+      <li>Al-Ghazālī would say: possessions, experiences and even the people around you are provisions for the journey – important, but not the destination. He ranks the inner treasures higher. Do you agree with him? And is there an ingredient where you disagree?</li>
+      <li>Are there ingredients that can make you unhappy in too large a dose?</li>
+      <li>What would you mix into the elixir of someone who matters to you – and do you know what makes them happy?</li>`,
+    drucken: "Print certificate",
+    neu: "Brew a new elixir",
+    banner: 'This site uses <b>no cookies</b> and no tracking. When you brew, only <b>anonymous</b> ingredient data (never your name) is stored for the class comparison. <a href="#datenschutz-info" onclick="datenschutzDetails()">Learn more</a>',
+    banner_ok: "Got it",
+    impressum: "Legal notice (Impressum, in German)",
+    datenschutz: "Privacy",
+    datenschutz_liste: `
+      <li>This site sets <b>no cookies</b>, uses no tracking, loads no external fonts and shows no advertising.</li>
+      <li>Stored on your device (localStorage): your chosen text size, your chosen language and confirmation of this notice. Your name for the certificate never leaves your device.</li>
+      <li>When you brew, the following is sent <b>anonymously</b>: the ingredients you chose with their doses, the class code if given, and the name of an ingredient you invented. This data is used only for the comparison (“How others brewed”).</li>
+      <li>The data is stored in a Firebase Realtime Database (Google Ireland Ltd.), server location [region]. When the data is retrieved, Google processes your IP address for technical reasons.</li>
+      <li>The site is hosted by [provider, server location]. When the site is accessed, the provider processes your IP address for technical reasons.</li>
+      <li>The operator of the site can delete all collected comparison data completely at any time.</li>
+      <li><b>Controller</b> under the GDPR: [name, email address]. For questions about the data or requests for deletion, an informal email is enough.</li>`
+  }
+};
+
+// Regalnamen: [Schild, Untertitel]
+const REGAL_NAMEN = {
+  en: {
+    reichtum:     ["Me", "What I am and what I have"],
+    gemeinschaft: ["Me and others", "People I live with"],
+    erlebnisse:   ["Me in the world", "What the world offers me"],
+    innen:        ["Inner treasures", "Al-Ghazālī’s shelf: ingredients you can’t buy – only practise"]
+  }
+};
+
+// Zutaten: [Name, Beschreibung, Wirkung, Frage]
+const ZUTATEN_TX = {
+  en: {
+    geld: ["Money", "More money than you could ever spend.", "You can buy whatever you want and save the time others have to spend working.", "What would you do if you never had to work – and how long would that make you happy?"],
+    handy: ["Smartphone", "Always online, never missing out.", "You are connected to the people who interest you.", "Would you be less happy if you were offline for a week?"],
+    gaming: ["Gaming setup", "Console, PC and all the games you want.", "You have a place where you can go on adventures and switch off.", "Does winning a game make you as happy as succeeding in real life?"],
+    schmuck: ["Jewellery & gold watch", "Wearing something everyone envies you for.", "Others can tell at first glance that you are special.", "Would your jewellery still make you happy if nobody could see it?"],
+    villa: ["Villa with a pool", "So much space that you never feel cooped up.", "You have room for yourself and for everyone you invite.", "Why would living in a small flat make you unhappy?"],
+    gesundheit: ["Health", "Being fit and feeling good in your body.", "Your body and mind keep up when you want to do something.", "Can you be happy when you are ill?"],
+    aussehen: ["Good looks", "Looking the way you would like to look.", "People react positively to you – even your crush.", "Would you still be happy if nobody ever complimented you on your looks?"],
+    klugheit: ["Cleverness", "Understanding things quickly, without taking long.", "You understand faster than others what needs to be done.", "Are clever people happier – or do they just see more problems?"],
+    familie: ["Family", "Belonging without having to prove yourself.", "You have people who always love you, whatever you do.", "Can you be happy without a family – and what would have to take its place?"],
+    freundin: ["Best friend", "Someone who knows you as you really are.", "You have someone you can tell anything to.", "Does a friendship make you happy because of what it gives you – or simply because that person exists?"],
+    clique: ["Friend group", "A group where you simply belong.", "It's not just the two of you – you're part of something bigger.", "Does belonging make you happy if you have to pretend to be someone else?"],
+    haustier: ["Pets", "Affection without words and without judgement.", "Someone is happy every day when you come home.", "Can an animal make you happy – or just less lonely?"],
+    verliebt: ["Being in love", "Thinking of someone the moment you wake up.", "You think of someone and can't stop smiling.", "Is being in love happiness – even if you don't know whether they feel the same?"],
+    kinder: ["Having children", "Being responsible for someone yourself.", "You are there for someone who needs you.", "Can something make you happy when you know it also means a lot of sacrifices?"],
+    hochzeit: ["(Your own) wedding", "The day you say yes – in front of everyone who matters to you.", "You celebrate belonging together with everyone who matters to you.", "Does the one big day make you happy – or the life you share afterwards?"],
+    beerdigung: ["Funeral", "Saying goodbye to someone you love.", "You are not alone with your grief.", "Can thinking about death teach us to live more happily?"],
+    essen: ["Eating something delicious", "Your favourite dish, when it tastes best.", "Mmmm. Just enjoy it.", "Would your favourite food still make you happy if you ate it every day?"],
+    konzert: ["Concerts & parties", "Your favourite music live, dancing, being loud together.", "You spend hours in which everyone feels the same thing.", "Would a concert still make you happy if you were there all alone?"],
+    neues: ["Trying new things", "Doing something for the first time – whatever it is.", "You learn something about yourself that you didn't know before.", "Do new things make you happy – or only until they are no longer new?"],
+    draussen: ["Being outdoors", "Forest, water, sky – and nothing overhead.", "You marvel at nature and enjoy everything that grows and lives around you.", "Can a walk make you happy even though you achieve nothing?"],
+    weltreise: ["Travelling the world", "Discovering faraway countries and cultures.", "You see how other people live and bring back pictures that stay with you.", "Do you have to travel far to be happy?"],
+    pokal: ["Winning a trophy", "The big win, the goal reached.", "Your effort is visibly rewarded.", "Does the trophy still make you just as happy the next day?"],
+    frieden: ["Living in peace", "Life without war and fear.", "You can plan your life without having to be afraid.", "Can you be happy while there is war somewhere else?"],
+    demokratie: ["Having a say", "Being allowed to speak up – at home, in class, in your country.", "You can help decide what happens next.", "Can you be happy in a country that is not free?"],
+    selbst: ["Self-knowledge", "Knowing what you can do and who you are.", "You know what you would need to work on.", "Does knowing yourself make you happy – even if you discover weaknesses?"],
+    dank: ["Gratitude", "Seeing what you already have.", "You feel you lack less, even though nothing has changed.", "Would you be happier if you had more – or if you noticed more of what you already have?"],
+    zufried: ["Contentment", "Being able to stop wanting more.", "The greed for more and more grows quieter.", "Is being content the same as being happy?"],
+    geduld: ["Patience (ṣabr)", "Holding on when things get hard.", "Hard times don't knock you down so easily.", "Can waiting make you happy – or only what you are waiting for?"],
+    mut: ["Courage", "Being brave – even when your heart is pounding.", "Doors open that fear keeps shut.", "Does courage make you happy – even if things go wrong?"],
+    grosszuegigkeit: ["Generosity", "Giving gladly, even if you could use it yourself.", "You don't have to cling to everything.", "Does giving make you happier than receiving?"],
+    bescheidenheit: ["Modesty", "Not making yourself bigger than you are.", "Your successes don't make you a better person.", "Does showing off make you happy – and if so, for how long?"],
+    ruhe: ["Inner calm", "Being able to switch off, even when not everything is done.", "You find calm in the middle of the bustle.", "Is calm already happiness – or just a break from it?"]
+  }
+};
+
+// Was al-Ghazālī zu den inneren Schätzen sagt (Übersetzung der deutschen Endfassung vom 30.10.2026)
+const GHAZALI_TX = {
+  en: {
+    selbst: "Al-Ghazālī’s book begins with it. If you want to be happy, you first have to know what is inside you: where you come from, where you are going and what is good or bad for you.",
+    dank: "For al-Ghazālī, gratitude also shows in how you treat others: if you are grateful for your health or your possessions, you don’t look down on those who have less.",
+    zufried: "Al-Ghazālī warns: whoever has two valleys full of gold wants a third. For him, enough is what you really need, not what you wish for.",
+    geduld: "Al-Ghazālī calls patience a bitter medicine: it helps against greed and against anger. It is bitter because you give up something you want to have right away.",
+    mut: "For al-Ghazālī, courage means something different from what you might think. Courageous, for him, is not someone who dares, but someone who keeps their anger under control. Whoever simply follows it becomes reckless.",
+    grosszuegigkeit: "Al-Ghazālī writes at length against stinginess. Generous is someone who gives what is worth giving, without being stingy and without wasting. Even higher, in his view, is letting others have something you could use yourself.",
+    bescheidenheit: "For al-Ghazālī, arrogance is an illness and humility is the cure: remember that you are a human being just like those you want to look down on.",
+    ruhe: "Al-Ghazālī was a famous teacher in Baghdad. Then he realised that he was also teaching in order to be admired, and that gave him no peace. For a time he could not even speak. In 1095 he left Baghdad and lived in seclusion for about ten years."
+  }
+};
+
+function t(k, ...a){
+  let v = (TEXTE[sprache] || {})[k];
+  if(v === undefined) v = TEXTE.de[k];
+  return typeof v === "function" ? v(...a) : v;
+}
+
+// Deutsche Fassung merken, damit beim Zurückschalten nichts verloren geht
+REGALE.forEach(r => {
+  r.de = {schild: r.schild, sub: r.sub};
+  r.zutaten.forEach(z => { z.de = {name: z.name, desc: z.desc, wirkung: z.wirkung, frage: z.frage, ghazali: z.ghazali}; });
+});
+function zutatenSprache(){
+  const rx = REGAL_NAMEN[sprache], zx = ZUTATEN_TX[sprache], gx = GHAZALI_TX[sprache];
+  REGALE.forEach(r => {
+    Object.assign(r, r.de);
+    if(rx && rx[r.id]) [r.schild, r.sub] = rx[r.id];
+    r.zutaten.forEach(z => {
+      Object.assign(z, z.de);
+      if(zx && zx[z.id]) [z.name, z.desc, z.wirkung, z.frage] = zx[z.id];
+      if(gx && gx[z.id] && z.de.ghazali) z.ghazali = gx[z.id];
+    });
+  });
+}
+
+// Seitentexte: data-t (Inhalt), data-t-ph (Platzhalter), data-t-aria, data-t-title, data-t-alt
+const T_MARKER = [["data-t", null], ["data-t-ph", "placeholder"], ["data-t-aria", "aria-label"],
+                  ["data-t-title", "title"], ["data-t-alt", "alt"]];
+function seitenTexte(){
+  for(const [marker, attr] of T_MARKER){
+    document.querySelectorAll("[" + marker + "]").forEach(el => {
+      el._de = el._de || {};
+      if(!(marker in el._de)) el._de[marker] = attr ? el.getAttribute(attr) : el.innerHTML;
+      const tx = TEXTE[sprache] || {};
+      const k = el.getAttribute(marker);
+      const wert = (sprache !== "de" && typeof tx[k] === "string") ? tx[k] : el._de[marker];
+      if(attr) el.setAttribute(attr, wert); else el.innerHTML = wert;
+    });
+  }
+}
+
+function setzeSprache(code, merken){
+  if(!SPRACHEN[code]) code = "de";
+  sprache = code;
+  if(merken){ try{ localStorage.setItem("elixier-sprache", code); }catch(e){} }
+  document.documentElement.lang = code;
+  document.title = t("titel");
+  document.getElementById("sprachwahl").value = code;
+  seitenTexte();
+  zutatenSprache();
+  baueRegale();
+  for(const id in auswahl){
+    document.getElementById("card-" + id).classList.add("gewaehlt");
+    zeichneDosis(id);
+  }
+  zeichneEigene();
+  aktualisiereBar();
+  document.getElementById("klassencode-hinweis").textContent = "";
+  if(document.body.classList.contains("nach-brauen")){
+    baueUrkunde();
+    zeichneLetztenVergleich();
+  }
+}
+
+// Reihenfolge: ?lang=en in der Adresse, sonst die zuletzt gewählte Sprache, sonst Deutsch
+function starteSprache(){
+  document.getElementById("sprachwahl").innerHTML = Object.entries(SPRACHEN)
+    .map(([c, n]) => `<option value="${c}" lang="${c}">${n}</option>`).join("");
+  let code = null;
+  try{ code = new URLSearchParams(location.search).get("lang"); }catch(e){}
+  if(!SPRACHEN[code]){ try{ code = localStorage.getItem("elixier-sprache"); }catch(e){} }
+  setzeSprache(SPRACHEN[code] ? code : "de", false);
+}
+
+const BUDGET = 15;            // Einheiten insgesamt
+const MAX_DOSIS = 3;          // Einheiten pro Zutat
+const MAX_ZUTATEN = 8;        // höchstens wählbare Zutaten
+const MIN_ZUTATEN = 4;        // mindestens nötige Zutaten
+const EIGENE_KOSTEN = 3;      // Kosten einer selbst erfundenen Zutat
+
+const auswahl = {};           // id -> {menge}
+let eigeneZutat = null;       // {name}
+
+function verbraucht(){
+  return Object.values(auswahl).reduce((s,a)=>s+a.menge,0) + (eigeneZutat ? EIGENE_KOSTEN : 0);
+}
+function zutatenAnzahl(){
+  return Object.keys(auswahl).length + (eigeneZutat ? 1 : 0);
+}
+function einheitenText(n){ return t("einheiten", n); }
+
+// Kurzer Hinweis statt eines blockierenden Dialogs. Ein Schieberegler feuert
+// beim Ziehen viele Ereignisse – mit alert() würden sich die Meldungen stauen.
+let hinweisTimer = null;
+function zeigeHinweis(text, budget){
+  const el = document.getElementById("hinweis");
+  el.textContent = text;
+  el.classList.add("sichtbar");
+  clearTimeout(hinweisTimer);
+  hinweisTimer = setTimeout(() => el.classList.remove("sichtbar"), 2800);
+  if(budget){
+    const p = document.getElementById("punkte");
+    p.classList.remove("warnung"); void p.offsetWidth; p.classList.add("warnung");
+  }
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function ico(id, cls){
+  return `<svg class="ic${cls ? " "+cls : ""}"><use href="#${id}"/></svg>`;
+}
+
+// ================= AUFBAU =================
+function zeigeGhazali(id){
+  const text = document.getElementById("gh-" + id), knopf = document.getElementById("zi-" + id);
+  const offen = text.hidden;
+  text.hidden = !offen;
+  knopf.setAttribute("aria-expanded", String(offen));
+}
+
+function baueRegale(){
+  document.getElementById("regale").innerHTML = REGALE.map((r, ri) => {
+    const naechstes = REGALE[ri+1];
+    const zielId  = naechstes ? "regal-"+naechstes.id : "karte-eigene";
+    const beschriftung = naechstes ? t("weiter_regal", naechstes.schild) : t("weiter_eigene");
+    const stil = `--k:${r.hex}; --k-zart:${r.zart}; --k-rand:${r.rand};`;
+    return `
+    <div class="regal" id="regal-${r.id}" style="${stil}">
+      <div class="regal-kopf">
+        <div class="regal-punkt">${ico(r.ikon)}</div>
+        <h2>${r.schild}</h2>
+      </div>
+      <p class="regal-sub">${r.sub}</p>
+      <div class="zutaten">
+        ${r.zutaten.map(z => `
+          <div class="zutat" id="card-${z.id}" onclick="toggleZutat('${z.id}')">
+            <span class="haken">${ico("ic-check")}</span>
+            <span class="menge-badge" id="mb-${z.id}"></span>
+            <div class="medaillon">${ico(z.icon, "ikon-"+z.id)}</div>
+            <div class="z-name">${z.name}${z.ghazali ? `<button type="button" class="z-i" id="zi-${z.id}"
+              onclick="event.stopPropagation(); zeigeGhazali('${z.id}')" aria-expanded="false" aria-controls="gh-${z.id}"
+              aria-label="${t("i_aria", z.name)}" title="${t("i_title")}">i</button>` : ""}</div>
+            <div class="z-desc">${z.desc}</div>
+            ${z.ghazali ? `<div class="z-ghazali" id="gh-${z.id}" hidden onclick="event.stopPropagation()">${z.ghazali}</div>` : ""}
+            <div class="dosis" onclick="event.stopPropagation()">
+              <input type="range" id="sl-${z.id}" min="0" max="${MAX_DOSIS}" step="1" value="0"
+                     aria-label="${t("dosis_aria", z.name)}" oninput="schiebe('${z.id}', this.value)">
+              <div class="dosis-skala"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+            </div>
+          </div>`).join("")}
+      </div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="btn-2" onclick="document.getElementById('${zielId}').scrollIntoView({behavior:'smooth', block:'start'})">
+          ${ico("ic-check")} ${beschriftung}
+        </button>
+      </div>
+    </div>`;
+  }).join("");
+  REGALE.forEach(r => r.zutaten.forEach(z => malSlider(z.id, 0)));
+}
+
+function findeZutat(id){
+  for(const r of REGALE){ const z = r.zutaten.find(z=>z.id===id); if(z) return {z,r}; }
+}
+
+function toggleZutat(id){
+  if(auswahl[id]){
+    delete auswahl[id];
+    document.getElementById("sl-"+id).value = 0;
+    malSlider(id, 0);
+    malIkon(id, 0);
+  }
+  else{
+    if(zutatenAnzahl() >= MAX_ZUTATEN){ zeigeHinweis(t("max_zutaten", MAX_ZUTATEN)); return; }
+    const rest = BUDGET - verbraucht();
+    if(rest < 1){ zeigeHinweis(t("keine_einheiten"), true); return; }
+    auswahl[id] = {menge: Math.min(2, rest)};
+  }
+  document.getElementById("card-"+id).classList.toggle("gewaehlt", !!auswahl[id]);
+  if(auswahl[id]) zeichneDosis(id);
+  aktualisiereBar();
+}
+
+function schiebe(id, wert){
+  let neu = parseInt(wert, 10);
+  if(!auswahl[id]){
+    if(neu === 0) return;
+    if(zutatenAnzahl() >= MAX_ZUTATEN){
+      zeigeHinweis(t("max_zutaten", MAX_ZUTATEN));
+      document.getElementById("sl-"+id).value = 0;
+      return;
+    }
+    const rest = BUDGET - verbraucht();
+    if(rest < 1){
+      zeigeHinweis(t("keine_einheiten"), true);
+      document.getElementById("sl-"+id).value = 0;
+      return;
+    }
+    auswahl[id] = {menge: Math.min(neu, rest, MAX_DOSIS)};
+    document.getElementById("card-"+id).classList.add("gewaehlt");
+  } else if(neu === 0){
+    toggleZutat(id); blitze(id); return;
+  } else {
+    const maxErlaubt = Math.min(MAX_DOSIS, auswahl[id].menge + (BUDGET - verbraucht()));
+    auswahl[id].menge = Math.min(neu, maxErlaubt);
+  }
+  zeichneDosis(id);
+  aktualisiereBar();
+  blitze(id);
+}
+
+function zeichneDosis(id){
+  const menge = auswahl[id].menge;
+  document.getElementById("sl-"+id).value = menge;
+  document.getElementById("mb-"+id).textContent = menge;
+  malSlider(id, menge);
+  malIkon(id, menge);
+}
+
+// Reglerfüllung: gewählter Anteil in Regalfarbe, Rest hell
+function malSlider(id, menge){
+  const p = (menge / MAX_DOSIS) * 100;
+  const farbe = findeZutat(id).r.hex;
+  document.getElementById("sl-"+id).style.background =
+    `linear-gradient(to right, ${farbe} ${p}%, #EBDFCB ${p}%)`;
+}
+
+// Symbol wächst mit der Dosis
+function malIkon(id, menge){
+  const el = document.querySelector("#card-"+id+" .medaillon .ic");
+  if(el) el.style.transform = `scale(${1 + menge * 0.16})`;
+}
+
+function aktualisiereBar(){
+  const n = zutatenAnzahl();
+  const frei = BUDGET - verbraucht();
+  document.getElementById("zaehler").textContent = n;
+  document.getElementById("punkte").textContent = frei;
+  document.getElementById("budget-fuell").style.width = (100 * verbraucht() / BUDGET) + "%";
+  document.getElementById("btn-brauen").disabled = n < MIN_ZUTATEN;
+}
+
+// kurzes „Pop“ von Punktezahl und Mengen-Badge
+function blitze(id){
+  const ziele = [document.getElementById("punkte"), document.getElementById("mb-"+id)];
+  for(const el of ziele){
+    if(!el) continue;
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  }
+}
+
+// ---------- Eigene Zutat ----------
+function eigeneHinzufuegen(){
+  if(eigeneZutat){
+    eigeneZutat = null;
+    zeichneEigene(); aktualisiereBar();
+    return;
+  }
+  const name = document.getElementById("inp-eigene").value.trim();
+  if(!name){ zeigeHinweis(t("eigene_name_fehlt")); return; }
+  if(zutatenAnzahl() >= MAX_ZUTATEN){ zeigeHinweis(t("max_zutaten", MAX_ZUTATEN)); return; }
+  if(BUDGET - verbraucht() < EIGENE_KOSTEN){ zeigeHinweis(t("eigene_zu_teuer", EIGENE_KOSTEN), true); return; }
+  eigeneZutat = {name: name};
+  zeichneEigene(); aktualisiereBar();
+}
+
+function zeichneEigene(){
+  const knopf = document.getElementById("btn-eigene");
+  const text = document.getElementById("btn-eigene-text");
+  const feld = document.getElementById("inp-eigene");
+  const anzeige = document.getElementById("eigene-anzeige");
+  if(eigeneZutat){
+    knopf.innerHTML = ico("ic-x") + '<span id="btn-eigene-text">' + t("eigene_zurueck") + '</span>';
+    feld.disabled = true;
+    anzeige.innerHTML = `${ico("ic-funkeln")} ` + t("eigene_im_kessel", `<b>${esc(eigeneZutat.name)}</b>`, EIGENE_KOSTEN);
+  } else {
+    knopf.innerHTML = ico("ic-plus") + '<span id="btn-eigene-text">' + t("eigene_knopf") + '</span>';
+    feld.disabled = false;
+    anzeige.textContent = "";
+  }
+}
+
+// ================= BRAUEN =================
+function zeige(id){
+  const el = document.getElementById(id);
+  el.classList.remove("versteckt");
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function mischFarbe(){
+  let r=0,g=0,b=0,n=0;
+  for(const id in auswahl){
+    const hex = findeZutat(id).r.hex.slice(1);
+    r += parseInt(hex.slice(0,2),16); g += parseInt(hex.slice(2,4),16); b += parseInt(hex.slice(4,6),16); n++;
+  }
+  if(!n) return "#7B5EA7";
+  return `rgb(${Math.round(r/n)},${Math.round(g/n)},${Math.round(b/n)})`;
+}
+
+function starteBrauen(){
+  zeige("s-kessel");
+  document.getElementById("brau-fluessigkeit").setAttribute("fill", mischFarbe());
+  const meldungen = [ico("ic-kolben") + " " + t("kessel_heiss")];
+  for(const id in auswahl){
+    const {z} = findeZutat(id);
+    meldungen.push(`${ico(z.icon)} ` + t("hineinruehren", einheitenText(auswahl[id].menge), z.name));
+  }
+  if(eigeneZutat) meldungen.push(`${ico("ic-funkeln")} ` + t("geheimzutat", einheitenText(EIGENE_KOSTEN), esc(eigeneZutat.name)));
+  meldungen.push(ico("ic-funkeln") + " " + t("leuchten"));
+  const status = document.getElementById("brau-status");
+  status.innerHTML = meldungen[0];
+  let i = 0;
+  const iv = setInterval(()=>{
+    status.innerHTML = meldungen[i++];
+    if(i >= meldungen.length){ clearInterval(iv); setTimeout(zeigeUrkunde, 1200); }
+  }, 1100);
+}
+
+// ================= EMPIRIE (serverseitige Zähler) =================
+// Die App schreibt nur ihr eigenes Ergebnis und liest ausschließlich die
+// vorberechneten Zähler unter /statistik. Dadurch bleibt die Datenmenge
+// konstant klein – egal, wie viele Elixiere insgesamt gebraut wurden.
+let ergebnisGesendet = false;
+let letzterFehler = "";
+
+function dbBereit(){
+  return typeof DATENBANK_URL === "string" && DATENBANK_URL.startsWith("https://");
+}
+
+// Schwer erratbarer Klassencode für die Lehrkraft, z. B. 7B-K4Q9.
+// Steht im Feld schon eine Klassenbezeichnung (7B), wird sie vorangestellt.
+// Ohne verwechselbare Zeichen (0/O, 1/I/L), damit der Code von der Tafel sicher abzutippen ist.
+function erzeugeKlassencode(){
+  const feld = document.getElementById("inp-klasse");
+  const ZEICHEN = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const zufall = n => Array.from(crypto.getRandomValues(new Uint32Array(n)), x => ZEICHEN[x % ZEICHEN.length]).join("");
+  const praefix = feld.value.trim().toUpperCase().split("-")[0].replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  const code = praefix ? praefix + "-" + zufall(4) : zufall(3) + "-" + zufall(3);
+  feld.value = code;
+  document.getElementById("klassencode-hinweis").innerHTML =
+    t("neuer_code", `<b>${esc(code)}</b>`);
+}
+
+function meinKlassencode(){
+  return document.getElementById("inp-klasse").value.trim().toUpperCase() || null;
+}
+
+// muss zur Bereinigung in der Cloud Function passen
+function klassenSchluessel(roh){
+  if(typeof roh !== "string") return null;
+  const k = roh.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 20);
+  return k.length >= 2 ? k : null;
+}
+
+function kategorienSumme(zutaten){
+  const summe = {reichtum:0, erlebnisse:0, gemeinschaft:0, innen:0};
+  for(const id in zutaten){
+    const fund = findeZutat(id);
+    if(fund) summe[fund.r.id] += zutaten[id];
+  }
+  return summe;
+}
+
+// Zähler-Erhöhungen für /statistik zusammenstellen.
+// Die Datenbank rechnet serverseitig (".sv": increment), die Regeln lassen
+// nur genau die hier erlaubten Schrittweiten zu.
+function zaehlerErhoehungen(zutaten, kategorien, hatEigene, klasse){
+  const inc = n => ({".sv": {"increment": n}});
+  const einheiten = Object.values(zutaten).reduce((a,b)=>a+b, 0);
+  const jetzt = Date.now();
+  const u = {};
+  const zaehle = basis => {
+    u[basis + "/gesamt"]    = inc(1);
+    u[basis + "/einheiten"] = inc(einheiten);
+    u[basis + "/eigene"]    = inc(hatEigene ? 1 : 0);
+    for(const k in kategorien) u[basis + "/kategorien/" + k] = inc(kategorien[k]);
+    for(const id in zutaten){
+      u[basis + "/zutaten/" + id + "/anzahl"] = inc(1);
+      u[basis + "/zutaten/" + id + "/summe"]  = inc(zutaten[id]);
+    }
+    u[basis + "/aktualisiert"] = jetzt;
+  };
+  zaehle("global");
+  if(klasse) zaehle("klassen/" + klasse);
+  return u;
+}
+
+async function sendeErgebnis(){
+  if(!dbBereit()) return false;
+  if(ergebnisGesendet) return true;
+  const zutaten = {};
+  for(const id in auswahl) zutaten[id] = auswahl[id].menge;
+  const kategorien = kategorienSumme(zutaten);
+  const klasse = klassenSchluessel(meinKlassencode());
+  const hatEigene = !!eigeneZutat;
+  try{
+    // 1. Rohdatensatz anlegen (anonym)
+    const antwort = await fetch(DATENBANK_URL + "/ergebnisse.json", {
+      method: "POST",
+      body: JSON.stringify({
+        zeit: Date.now(),
+        klasse: klasse,
+        zutaten: zutaten,
+        kategorien: kategorien,
+        eigene: eigeneZutat ? eigeneZutat.name : null
+      })
+    });
+    if(!antwort.ok) throw new Error("HTTP " + antwort.status);
+    ergebnisGesendet = true;
+
+    // 2. Zähler hochsetzen – schlägt das fehl, bleibt das Ergebnis trotzdem gültig
+    try{
+      const z = await fetch(DATENBANK_URL + "/statistik.json", {
+        method: "PATCH",
+        body: JSON.stringify(zaehlerErhoehungen(zutaten, kategorien, hatEigene, klasse))
+      });
+      if(!z.ok) throw new Error("HTTP " + z.status);
+    }catch(e){
+      letzterFehler = "Zähler: " + (e.message || String(e));
+    }
+    return true;
+  }catch(e){
+    letzterFehler = e.message || String(e);
+    return false;
+  }
+}
+
+function anteile(katSummen){
+  const gesamt = Object.values(katSummen).reduce((a,b)=>a+b,0) || 1;
+  const p = {};
+  for(const k in katSummen) p[k] = Math.round(100 * katSummen[k] / gesamt);
+  return p;
+}
+
+// ---------- Aggregate holen und aufbereiten ----------
+function leeresAggregat(){
+  return {gesamt:0, einheiten:0, eigene:0,
+          kategorien:{reichtum:0, erlebnisse:0, gemeinschaft:0, innen:0}, zutaten:{}};
+}
+
+function normalisiere(roh){
+  const a = leeresAggregat();
+  if(!roh || typeof roh !== "object") return a;
+  a.gesamt    = Number(roh.gesamt)    || 0;
+  a.einheiten = Number(roh.einheiten) || 0;
+  a.eigene    = Number(roh.eigene)    || 0;
+  for(const k in a.kategorien) a.kategorien[k] = Number((roh.kategorien||{})[k]) || 0;
+  for(const id in (roh.zutaten||{})){
+    if(!findeZutat(id)) continue;
+    a.zutaten[id] = {
+      anzahl: Number(roh.zutaten[id].anzahl) || 0,
+      summe:  Number(roh.zutaten[id].summe)  || 0
+    };
+  }
+  return a;
+}
+
+async function holeAggregat(pfad){
+  const antwort = await fetch(DATENBANK_URL + "/statistik/" + pfad + ".json");
+  if(!antwort.ok) throw new Error("HTTP " + antwort.status);
+  return normalisiere(await antwort.json());
+}
+
+// Das eigene Elixier sofort einrechnen – die Cloud Function braucht dafür
+// einen Moment, das Ergebnis soll aber ohne Verzögerung stimmen.
+function eigenerBeitrag(){
+  const b = leeresAggregat();
+  b.gesamt = 1;
+  b.eigene = eigeneZutat ? 1 : 0;
+  const zutaten = {};
+  for(const id in auswahl){
+    zutaten[id] = auswahl[id].menge;
+    b.einheiten += auswahl[id].menge;
+    b.zutaten[id] = {anzahl:1, summe:auswahl[id].menge};
+  }
+  b.kategorien = kategorienSumme(zutaten);
+  return b;
+}
+
+function mische(a, b){
+  const m = leeresAggregat();
+  m.gesamt    = a.gesamt + b.gesamt;
+  m.einheiten = a.einheiten + b.einheiten;
+  m.eigene    = a.eigene + b.eigene;
+  for(const k in m.kategorien) m.kategorien[k] = a.kategorien[k] + b.kategorien[k];
+  for(const q of [a, b]) for(const id in q.zutaten){
+    if(!m.zutaten[id]) m.zutaten[id] = {anzahl:0, summe:0};
+    m.zutaten[id].anzahl += q.zutaten[id].anzahl;
+    m.zutaten[id].summe  += q.zutaten[id].summe;
+  }
+  return m;
+}
+
+// ---------- Ablauf ----------
+async function zeigeVergleich(){
+  const karte = document.getElementById("empirie-card");
+  const ziel  = document.getElementById("empirie");
+  if(!dbBereit()){ karte.style.display = "none"; return; }
+  karte.style.display = "";
+  ziel.textContent = t("laden");
+
+  const klasse = klassenSchluessel(meinKlassencode());
+  let global = null, proKlasse = null, ladeFehler = false;
+  try{
+    [global, proKlasse] = await Promise.all([
+      holeAggregat("global"),
+      klasse ? holeAggregat("klassen/" + klasse) : Promise.resolve(null)
+    ]);
+  }catch(e){ ladeFehler = true; }
+
+  const gesendet = await sendeErgebnis();
+  letzterVergleich = ladeFehler ? {fehler:true, gesendet} : {args:[global, proKlasse, klasse, gesendet]};
+  zeichneLetztenVergleich();
+}
+
+// Vergleich erneut zeichnen (auch nach einem Sprachwechsel), ohne neu zu laden oder zu senden
+let letzterVergleich = null;
+function zeichneLetztenVergleich(){
+  if(!letzterVergleich) return;
+  if(letzterVergleich.fehler){
+    document.getElementById("empirie").innerHTML = `<p class="hinweis">${t("laden_fehler")}${
+      letzterVergleich.gesendet === false ? t("senden_fehler", esc(letzterFehler)) : ""}</p>`;
+    return;
+  }
+  zeichneVergleich(...letzterVergleich.args);
+}
+
+function zeichneVergleich(globalRoh, klasseRoh, klasse, gesendet){
+  const ziel = document.getElementById("empirie");
+  const beitrag = eigenerBeitrag();
+  const alleM   = mische(globalRoh, beitrag);
+  const klasseM = klasseRoh ? mische(klasseRoh, beitrag) : null;
+
+  const pIch    = anteile(beitrag.kategorien);
+  const pAlle   = anteile(alleM.kategorien);
+  const pKlasse = (klasseM && klasseM.gesamt >= 2) ? anteile(klasseM.kategorien) : null;
+
+  const reihe = (css, label, wert) => `
+    <div class="emp-reihe">
+      <div class="emp-label">${label}</div>
+      <div class="emp-spur"><div class="emp-balken ${css}" style="width:${wert}%">${wert}%</div></div>
+    </div>`;
+
+  // Auswertungsbasis: eigene Klasse, sobald genug Daten – sonst alle
+  const klasseReicht = klasseM && klasseM.gesamt >= 3;
+  const bereich    = klasseReicht ? klasseM   : alleM;
+  const bereichRoh = klasseReicht ? klasseRoh : globalRoh;   // ohne eigenen Beitrag
+  const bereichName = klasseReicht ? t("in_klasse", esc(klasse)) : t("unter_allen");
+
+  const sortiert = Object.keys(bereich.zutaten)
+    .sort((a,b) => bereich.zutaten[b].anzahl - bereich.zutaten[a].anzahl
+                || bereich.zutaten[b].summe  - bereich.zutaten[a].summe);
+
+  const rankingHtml = sortiert.slice(0,10).map(id=>{
+    const f = findeZutat(id), s = bereich.zutaten[id];
+    const p = Math.round(100 * s.anzahl / Math.max(bereich.gesamt,1));
+    return `<div class="emp-reihe">
+      <div class="rang-name" style="color:${f.r.hex}">${ico(f.z.icon)}<span style="color:var(--text)">${f.z.name}</span></div>
+      <div class="emp-spur"><div class="emp-balken" style="width:${Math.max(p,2)}%; background:${f.r.hex};"></div></div>
+      <div class="rang-wert">${p} % · Ø ${(s.summe/s.anzahl).toLocaleString(t("locale"), {minimumFractionDigits:1, maximumFractionDigits:1})}</div>
+    </div>`;
+  }).join("");
+
+  const typischHtml = sortiert.slice(0,6).map(id=>{
+    const f = findeZutat(id), s = bereich.zutaten[id];
+    return `<div class="typ-zutat" style="--k:${f.r.hex}">${ico(f.z.icon)}
+      <div class="typ-name">${f.z.name}</div>
+      <div class="typ-dosis">Ø ${t("einheiten_zahl", (s.summe/s.anzahl).toLocaleString(t("locale"), {minimumFractionDigits:1, maximumFractionDigits:1}))}</div></div>`;
+  }).join("");
+
+  // „Wie typisch bist du?“ – mittlere Beliebtheit der eigenen Zutaten,
+  // berechnet ohne den eigenen Beitrag (sonst verzerrt er das Ergebnis).
+  let typischGradHtml = "";
+  const meine = Object.keys(auswahl);
+  if(bereichRoh && bereichRoh.gesamt >= 5 && meine.length){
+    const summe = meine.reduce((s,id) =>
+      s + (bereichRoh.zutaten[id] ? bereichRoh.zutaten[id].anzahl : 0) / bereichRoh.gesamt, 0);
+    const p = Math.round(100 * summe / meine.length);
+    typischGradHtml = `<div class="emp-kat">${t("wie_typisch")}</div>
+      <div class="emp-reihe">
+        <div class="emp-label">${t("typisch")}</div>
+        <div class="emp-spur"><div class="emp-balken emp-ich" style="width:${Math.max(p,3)}%">${p}%</div></div>
+      </div>
+      <p class="hinweis" style="margin-top:6px;">${
+        p < 25 ? t("typisch_wenig") : p < 50 ? t("typisch_mittel") : t("typisch_viel")}</p>`;
+  }
+
+  let eigeneHtml = "";
+  if(bereichRoh && bereichRoh.gesamt >= 5){
+    const p = Math.round(100 * bereichRoh.eigene / bereichRoh.gesamt);
+    eigeneHtml = `<p class="hinweis" style="margin-top:10px;">${t("eigene_anteil", p)}</p>`;
+  }
+
+  const detailsHtml = `
+    <details class="emp-details">
+      <summary>${ico("ic-lupe")} ${t("details")}</summary>
+      <div class="emp-kat">${t("meistgewaehlt", bereichName)}</div>
+      ${rankingHtml}
+      <div class="emp-kat">${t("typisches_elixier", bereichName)}</div>
+      <div class="typisch">${typischHtml}</div>
+      ${typischGradHtml}
+      ${eigeneHtml}
+    </details>`;
+
+  const basis = alleM.gesamt === 1
+    ? t("erstes_elixier")
+    : t("datenbasis", alleM.gesamt.toLocaleString(t("locale")), klasseM ? t("davon_klasse", klasseM.gesamt, esc(klasse)) : "");
+
+  ziel.innerHTML = REGALE.map(r => `
+    <div class="emp-kat" style="color:${r.hex}">${r.schild}</div>
+    ${reihe("emp-ich", t("ich"), pIch[r.id])}
+    ${pKlasse ? reihe("emp-klasse", t("klasse"), pKlasse[r.id]) : ""}
+    ${reihe("emp-alle", t("alle"), pAlle[r.id])}
+  `).join("") + `
+    <p class="hinweis" style="margin-top:12px;">${basis}${
+      !pKlasse && klasse ? t("klasse_leer") : ""}${
+      gesendet === false ? t("achtung_senden", esc(letzterFehler)) : ""}</p>`
+    + detailsHtml;
+}
+
+// ================= URKUNDE =================
+// ---------- Gleichstand: das Kind wählt und begründet ----------
+// Frage zur eigenen Zutat: steht in TEXTE (Schlüssel "eigene_frage")
+let gleichstand = [];      // [{name, frage, eigene}] – alle Zutaten mit der höchsten Dosis
+let wahlIndex = -1;
+
+const zName = k => k.eigene ? esc(k.name) : k.name;
+function aufzaehlung(namen){
+  return namen.length < 2 ? namen.join("") : namen.slice(0, -1).join(", ") + " " + t("und") + " " + namen[namen.length - 1];
+}
+function wahlHtml(){
+  return `<div class="u-wahl">${t("gleichstand")}
+    <div class="wahl-knoepfe">${gleichstand.map((k, i) =>
+      `<button type="button" class="btn-2 wahl-knopf" onclick="waehleWichtigste(${i})">${zName(k)}</button>`).join("")}</div></div>`;
+}
+function waehleWichtigste(i){
+  wahlIndex = i;
+  const k = gleichstand[i];
+  const andere = aufzaehlung(gleichstand.filter((_, j) => j !== i).map(zName));
+  document.getElementById("u-frage-inhalt").innerHTML = `<div class="u-wahl">
+    <b>${t("warum_wichtiger", zName(k), andere)}</b>
+    <label for="inp-begruendung" class="begruendung-label">${t("am_wichtigsten", zName(k))} …</label>
+    <textarea id="inp-begruendung" rows="3" maxlength="300" oninput="pruefeBegruendung()"></textarea>
+    <div class="wahl-knoepfe">
+      <button type="button" class="btn" id="btn-begruendung" onclick="bestaetigeBegruendung()" disabled>${t("weiter")}</button>
+      <button type="button" class="btn-text" onclick="document.getElementById('u-frage-inhalt').innerHTML = wahlHtml()">${t("andere_zutat")}</button>
+    </div></div>`;
+  document.getElementById("inp-begruendung").focus();
+}
+// Eine Begründung muss da sein, eine Mindestlänge gibt es nicht.
+function begruendungText(){ return document.getElementById("inp-begruendung").value.trim().replace(t("weil_muster"), ""); }
+function pruefeBegruendung(){
+  document.getElementById("btn-begruendung").disabled = begruendungText() === "";
+}
+function bestaetigeBegruendung(){
+  let roh = begruendungText();
+  if(roh === "") return;
+  if(!/[.!?…]$/.test(roh)) roh += ".";
+  const k = gleichstand[wahlIndex];
+  // Die Begründung bleibt auf dem Gerät: Sie wird nur hier angezeigt und mitgedruckt, nie gesendet.
+  document.getElementById("u-frage-inhalt").innerHTML =
+    `<p class="u-begruendung">${t("am_wichtigsten", zName(k))} ${esc(roh)}</p>
+     ${t("frage_zu", k.eigene ? t("deine_eigene_zu", zName(k)) : zName(k))}<br>${t("zitat", k.eigene ? t("eigene_frage") : k.frage)}
+     <div><button type="button" class="btn-text wahl-aendern" onclick="document.getElementById('u-frage-inhalt').innerHTML = wahlHtml()">${t("wahl_aendern")}</button></div>`;
+}
+
+// „Fast fertig“: Die Frage nennt bis zu zwei tatsächlich gewählte äußere Zutaten.
+// Menschen (Regal „Ich und die anderen“), Gesundheit und Frieden werden bewusst nicht genannt –
+// „wenn dir deine Familie / deine Gesundheit / der Frieden fehlt“ kann Kinder zu hart treffen.
+// Ist keine passende Zutat dabei, steht die allgemeine Fassung.
+const MEISTER_NICHT_NENNEN = ["gesundheit", "frieden"];
+function meisterFrage(gewaehlt){
+  const reihe = REGALE.flatMap(r => r.zutaten.map(z => z.id));
+  const kandidaten = gewaehlt
+    .filter(({z, r}) => (r.id === "reichtum" || r.id === "erlebnisse") && !MEISTER_NICHT_NENNEN.includes(z.id))
+    .sort((a, b) => auswahl[b.z.id].menge - auswahl[a.z.id].menge || reihe.indexOf(a.z.id) - reihe.indexOf(b.z.id))
+    .slice(0, 2).map(({z}) => `<b>${z.name}</b>`);
+  if(kandidaten.length === 0) return t("meister_allgemein");
+  return kandidaten.length === 1 ? t("meister_eins", kandidaten[0]) : t("meister_zwei", kandidaten[0], kandidaten[1]);
+}
+
+function zeigeUrkunde(){
+  letzterVergleich = null;
+  zeigeVergleich();
+  document.body.classList.add("nach-brauen");
+  baueUrkunde();
+  zeige("s-urkunde");
+}
+
+function baueUrkunde(){
+  const brauer = document.getElementById("inp-brauer").value.trim();
+  const name = document.getElementById("inp-name").value.trim() || t("standardname");
+  const gewaehlt = Object.keys(auswahl).map(findeZutat);
+
+  let innen=0, aussen=0;
+  for(const {z,r} of gewaehlt){
+    const gewicht = auswahl[z.id].menge;
+    if(r.art === "innen") innen += gewicht; else aussen += gewicht;
+  }
+  const gesamt = innen + aussen;
+  const rest = BUDGET - verbraucht();   // nicht vergebene Einheiten: kein Fehler, sondern Denkanstoß
+  const pInnen = gesamt ? Math.round(100*innen/gesamt) : 0;
+
+  let balance;
+  if(innen === 0){
+    balance = t("balance_null_innen");
+  } else if(aussen === 0){
+    balance = t("balance_nur_innen");
+  } else if(pInnen >= 40){
+    balance = t("balance_ausgewogen");
+  } else {
+    balance = t("balance_fast", meisterFrage(gewaehlt));
+  }
+
+  // Stärkste Zutat. Bei Gleichstand behauptet die Urkunde keine „stärkste“ Zutat,
+  // sondern lässt das Kind wählen und begründen (siehe waehleWichtigste).
+  const hoechste = Math.max(...gewaehlt.map(({z}) => auswahl[z.id].menge));
+  const eigeneIstStaerkste = eigeneZutat && EIGENE_KOSTEN > hoechste;
+  gleichstand = gewaehlt.filter(({z}) => auswahl[z.id].menge === hoechste)
+    .map(({z}) => ({name: z.name, frage: z.frage, eigene: false}));
+  if(eigeneZutat && EIGENE_KOSTEN === hoechste)
+    gleichstand.push({name: eigeneZutat.name, frage: null, eigene: true});
+  const staerkste = gleichstand[0];
+
+  document.getElementById("urkunde").innerHTML = `
+    <div class="u-kopf">
+      <div class="u-marke">${t("u_marke")}</div>
+      <h2>${esc(name)}</h2>
+      ${brauer ? `<div class="u-brauer">${t("gebraut_von", esc(brauer))}</div>` : ""}
+    </div>
+    ${gewaehlt.map(({z,r}) => `
+      <div class="u-zutat" style="--k:${r.hex}; --k-zart:${r.zart}">
+        <div class="u-ikon">${ico(z.icon)}</div>
+        <div>
+          <div class="uz-kopf"><span class="uz-menge">${einheitenText(auswahl[z.id].menge)}</span> ${z.name}</div>
+          <div class="uz-wirkung">${z.wirkung}</div>
+        </div>
+      </div>`).join("")}
+    ${eigeneZutat ? `
+      <div class="u-zutat" style="--k:#7B5EA7; --k-zart:#F2ECFA">
+        <div class="u-ikon">${ico("ic-funkeln")}</div>
+        <div>
+          <div class="uz-kopf"><span class="uz-menge">${einheitenText(EIGENE_KOSTEN)}</span> ${esc(eigeneZutat.name)} <span style="font-weight:400; color:var(--text-2)">${t("u_eigene")}</span></div>
+          <div class="uz-wirkung">${t("u_eigene_wirkung")}</div>
+        </div>
+      </div>` : ""}
+    <div class="u-mix">
+      <div class="m-titel">${t("mischverhaeltnis")}</div>
+      <div class="mix-balken">
+        <div class="mix-aussen" style="width:${100-pInnen}%"></div>
+        <div class="mix-innen" style="width:${pInnen}%"></div>
+      </div>
+      <div class="mix-legende"><span>${t("pz_aussen", 100-pInnen)}</span><span>${t("pz_innen", pInnen)}</span></div>
+      ${rest > 0 ? `<p class="u-rest">${t("rest", `<b>${einheitenText(rest)}</b>`)}</p>` : ""}
+    </div>
+    <div class="u-balance">${balance}</div>
+    <div class="u-frage" id="u-frage">${ico("ic-feder")}<div id="u-frage-inhalt">${eigeneIstStaerkste
+      ? `${t("frage_staerkste", t("deine_eigene", esc(eigeneZutat.name)))}<br>${t("zitat", t("eigene_frage"))}`
+      : gleichstand.length === 1
+        ? `${t("frage_staerkste", staerkste.eigene ? t("deine_eigene", esc(staerkste.name)) : staerkste.name)}<br>${t("zitat", staerkste.eigene ? t("eigene_frage") : staerkste.frage)}`
+        : wahlHtml()}</div></div>
+  `;
+}
+
+function neuStarten(){
+  for(const id in auswahl) delete auswahl[id];
+  ergebnisGesendet = false;
+  eigeneZutat = null;
+  document.getElementById("inp-eigene").value = "";
+  zeichneEigene();
+  document.getElementById("inp-name").value = "";
+  document.getElementById("s-kessel").classList.add("versteckt");
+  document.getElementById("s-urkunde").classList.add("versteckt");
+  document.body.classList.remove("nach-brauen");
+  letzterVergleich = null;
+  baueRegale(); aktualisiereBar();
+  zeige("s-brauen");
+}
+
+// ================= SCHRIFTGRÖSSE (Inklusion) =================
+const SCHRIFTSTUFEN = [87.5, 100, 112.5, 125, 140];
+let schriftIndex = 1;
+function schriftAnwenden(){
+  document.documentElement.style.fontSize = SCHRIFTSTUFEN[schriftIndex] + "%";
+  try{ localStorage.setItem("elixier-schrift", schriftIndex); }catch(e){}
+}
+function schriftAendern(delta){
+  schriftIndex = Math.max(0, Math.min(SCHRIFTSTUFEN.length - 1, schriftIndex + delta));
+  schriftAnwenden();
+}
+try{
+  const gespeichert = parseInt(localStorage.getItem("elixier-schrift"), 10);
+  if(!isNaN(gespeichert) && gespeichert >= 0 && gespeichert < SCHRIFTSTUFEN.length){
+    schriftIndex = gespeichert; schriftAnwenden();
+  }
+}catch(e){}
+
+// ================= DATENSCHUTZ-HINWEIS =================
+function datenschutzOk(){
+  document.getElementById("datenschutz-banner").style.display = "none";
+  try{ localStorage.setItem("elixier-datenschutz", "ok"); }catch(e){}
+}
+function datenschutzDetails(){
+  const details = document.getElementById("datenschutz-info");
+  details.open = true;
+  details.scrollIntoView({behavior:"smooth", block:"center"});
+}
+(function(){
+  let bestaetigt = false;
+  try{ bestaetigt = localStorage.getItem("elixier-datenschutz") === "ok"; }catch(e){}
+  if(!bestaetigt) document.getElementById("datenschutz-banner").style.display = "block";
+})();
+
+// ================= ENTER-NAVIGATION =================
+function beiEnter(inputId, aktion){
+  document.getElementById(inputId).addEventListener("keydown", e => {
+    if(e.key === "Enter"){ e.preventDefault(); aktion(e.target); }
+  });
+}
+beiEnter("inp-brauer", () => document.getElementById("inp-klasse").focus());
+beiEnter("inp-klasse", el => {
+  el.blur();
+  document.getElementById("s-brauen").scrollIntoView({behavior:"smooth", block:"start"});
+});
+beiEnter("inp-eigene", () => eigeneHinzufuegen());
+beiEnter("inp-name", el => {
+  el.blur();
+  const knopf = document.getElementById("btn-brauen");
+  if(!knopf.disabled) starteBrauen();
+  else knopf.scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+starteSprache();
+</script>
+</body>
+</html>
