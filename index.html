@@ -470,6 +470,68 @@
     .u-frage:has(.u-wahl){display:none;}
     .wahl-aendern{display:none;}
   }
+
+  /* ===== Zähler unten, Kessel links, fliegende Zutaten (seit 04.11.2026) ===== */
+  #topbar .budget, #zutaten-zahl{display:none !important;}   /* ein Zähler: unten */
+  .aktionsleiste > .hinweis{display:none;}
+  .kz{display:flex; align-items:center; gap:16px; justify-content:center; max-width:860px; margin:0 auto;}
+  .kz-werte{flex:1; min-width:0; text-align:left;}
+  .kz-zeile{display:flex; align-items:center; gap:10px; font-size:.95rem; color:var(--text); margin:2px 0;}
+  .kz-zeile b{font-size:1.25rem; color:var(--akzent); font-variant-numeric:tabular-nums;}
+  .kz-zahl{white-space:nowrap;}
+  .kz-spur{flex:1; min-width:46px; max-width:260px; height:12px; border-radius:6px; background:var(--bg-tief); overflow:hidden; border:1px solid var(--linie);}
+  .kz-fuell{height:100%; width:0; background:var(--akzent); border-radius:6px; transition:width .35s ease, background .2s;}
+  .kz-punkte{display:inline-flex; gap:4px; white-space:nowrap;}
+  .kz-punkte i{display:block; width:11px; height:11px; border-radius:50%; border:2px solid var(--akzent); transition:background .2s;}
+  .kz-punkte i.voll{background:var(--akzent);}
+  .kz-status{font-size:.85rem; font-weight:600; margin-top:2px; color:#B07A1F;}
+  .kz-status.bereit{color:#3C8B7B;}
+  .aktionsleiste .btn{margin:0; flex-shrink:0;}
+  .kz-mini{width:34px; height:34px; flex-shrink:0;}
+  .kz.warn .kz-fuell{background:#C0392B;}
+  .kz.warn .kz-zahl-e b{color:#C0392B;}
+  .kz.warn{animation:wackeln .3s ease;}
+  .anstoss{animation:anstoss .35s ease-out; display:inline-block; transform-origin:center;}
+  /* Bei „Bewegung reduzieren“: Aufleuchten statt Bewegung (einmal, weich, kein Flackern) */
+  @keyframes aufleuchten{0%{filter:drop-shadow(0 0 0 rgba(123,94,167,0));} 35%{filter:drop-shadow(0 0 14px rgba(123,94,167,.95));} 100%{filter:drop-shadow(0 0 0 rgba(123,94,167,0));}}
+  @keyframes aufleuchten-flaeche{0%{background:transparent;} 35%{background:var(--akzent-zart); box-shadow:0 0 0 6px var(--akzent-zart);} 100%{background:transparent;}}
+  .leuchtet{animation:aufleuchten .8s ease-out;}
+  .kz-werte.leuchtet{animation:aufleuchten-flaeche .8s ease-out; border-radius:10px;}
+  @media (prefers-reduced-motion: reduce){
+    /* Ausnahme von der allgemeinen Regel: Aufleuchten ist keine Bewegung */
+    .leuchtet{animation:aufleuchten .8s ease-out !important;}
+    .kz-werte.leuchtet{animation:aufleuchten-flaeche .8s ease-out !important;}
+  }
+  @keyframes anstoss{0%{transform:scale(1.18);} 100%{transform:scale(1);}}
+  @media(max-width:560px){
+    .aktionsleiste{padding:8px 14px 10px;}
+    .kz{gap:10px;} .kz-zeile{font-size:.88rem; gap:8px; margin:1px 0;} .kz-zeile b{font-size:1.1rem;}
+    .kz-punkte{gap:2px;} .kz-punkte i{width:8px; height:8px; border-width:1.5px;}
+    .kz-frei{display:none;} .kz-mini{display:none;}
+  }
+  @media(max-width:370px){ .kz-punkte{display:none;} .kz .btn{padding-left:14px; padding-right:14px;} }
+
+  /* Kessel links: nur wenn neben der Seite genug Platz ist */
+  #seitenkessel{display:none;}
+  @media(min-width:1380px){
+    #seitenkessel{display:block; position:fixed; bottom:24px; left:calc((100vw - 1000px) / 4); transform:translateX(-50%);
+      width:170px; text-align:center; z-index:25; transition:opacity .3s; pointer-events:none;}
+    #seitenkessel.weg{opacity:0;}
+    body.mit-seitenkessel .kz-werte, body.mit-seitenkessel .kz-mini{display:none;}
+    body.mit-seitenkessel .kz{justify-content:center;}
+  }
+  #seitenkessel svg{width:150px; height:140px; overflow:visible;}
+  #seitenkessel .sk-zahl{font-size:1rem; color:var(--text); margin-top:2px;}
+  #seitenkessel .sk-zahl b{font-size:1.5rem; color:var(--akzent); font-variant-numeric:tabular-nums;}
+  #seitenkessel .kz-punkte{margin-top:6px;}
+  #seitenkessel .sk-status{font-size:.8rem; font-weight:600; margin-top:4px; color:#B07A1F;}
+  #seitenkessel .sk-status.bereit{color:#3C8B7B;}
+  #seitenkessel.warn .sk-zahl b{color:#C0392B;} #seitenkessel.warn svg{animation:wackeln .3s ease;}
+
+  .token{position:fixed; top:0; left:0; z-index:60; width:34px; height:34px; border-radius:50%; background:#fff; pointer-events:none;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(60,40,20,.25); border:2px solid currentColor;}
+  .token svg{width:20px; height:20px;}
+  @media print{ #seitenkessel, .token{display:none !important;} }
 </style>
 </head>
 <body>
@@ -635,9 +697,36 @@
 
   <div class="aktionsleiste">
     <div class="hinweis" data-t="mindestens">Mindestens 4, höchstens 8 Zutaten – dann kann gebraut werden.</div>
+    <div class="kz" id="kz">
+      <svg class="kz-mini" id="kz-mini" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 Q8 15 12 15 L36 15 Q40 15 40 18 L38 34 Q37 42 24 42 Q11 42 10 34 Z" fill="#fff" stroke="#3A2E22" stroke-width="2.2"/><rect id="kz-mini-fuell" x="0" y="42" width="48" height="30" fill="#2C3570" clip-path="url(#kc-mini)"/><defs><clipPath id="kc-mini"><path d="M8 18 Q8 15 12 15 L36 15 Q40 15 40 18 L38 34 Q37 42 24 42 Q11 42 10 34 Z"/></clipPath></defs><path d="M8 18 Q8 15 12 15 L36 15 Q40 15 40 18 L38 34 Q37 42 24 42 Q11 42 10 34 Z" fill="none" stroke="#3A2E22" stroke-width="2.2"/></svg>
+      <div class="kz-werte">
+        <div class="kz-zeile"><span class="kz-zahl kz-zahl-e"><b id="kz-einheiten">0</b>/15 <span data-t="kz_einheiten">Einheiten</span></span><div class="kz-spur"><div class="kz-fuell" id="kz-fuell"></div></div><span class="kz-frei" id="kz-frei" style="color:var(--text-2); white-space:nowrap"></span></div>
+        <div class="kz-zeile"><span class="kz-zahl"><b id="kz-zutaten">0</b>/8 <span data-t="kz_zutaten">Zutaten</span></span><span class="kz-punkte" id="kz-punkte"></span></div>
+        <div class="kz-status" id="kz-status" role="status" aria-live="polite"></div>
+      </div>
     <button class="btn" id="btn-brauen" disabled onclick="starteBrauen()">
       <svg class="ic"><use href="#ic-kolben"/></svg> <span data-t="brauen">Elixier brauen</span>
     </button>
+    </div>
+  </div>
+  <div id="seitenkessel" class="weg" aria-hidden="true">
+    <svg viewBox="0 0 150 140">
+      <defs><clipPath id="sk-clip"><path d="M22 52 Q22 44 32 44 L118 44 Q128 44 128 52 L122 100 Q118 126 75 126 Q32 126 28 100 Z"/></clipPath>
+        <linearGradient id="trank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F4C8A"/><stop offset=".5" stop-color="#2C3570"/><stop offset="1" stop-color="#1F2655"/></linearGradient></defs>
+      <path d="M22 52 Q22 44 32 44 L118 44 Q128 44 128 52 L122 100 Q118 126 75 126 Q32 126 28 100 Z" fill="#fff"/>
+      <g clip-path="url(#sk-clip)"><g id="sk-fuell" style="transition:transform .4s ease" transform="translate(0,80)">
+        <rect x="0" y="46" width="150" height="90" fill="url(#trank)"/>
+        <ellipse cx="55" cy="58" rx="22" ry="4.5" fill="#fff" opacity=".35"/>
+        <circle cx="40" cy="104" r="1.7" fill="#FFE9A8"/><circle cx="82" cy="112" r="1.4" fill="#FFE9A8"/><circle cx="110" cy="96" r="1.7" fill="#FFE9A8"/><circle cx="60" cy="84" r="1.3" fill="#FFE9A8"/><circle cx="96" cy="74" r="1.2" fill="#FFE9A8"/>
+        <circle cx="92" cy="80" r="3.5" fill="#fff" opacity=".45"/></g></g>
+      <path d="M22 52 Q22 44 32 44 L118 44 Q128 44 128 52 L122 100 Q118 126 75 126 Q32 126 28 100 Z" fill="none" stroke="#3A2E22" stroke-width="4"/>
+      <path d="M16 46 L134 46" stroke="#3A2E22" stroke-width="6" stroke-linecap="round"/>
+      <path d="M45 128 l-8 10 M105 128 l8 10" stroke="#3A2E22" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div class="sk-zahl"><b id="sk-einheiten">0</b>/15 <span data-t="kz_einheiten">Einheiten</span></div>
+    <div class="sk-zahl"><b id="sk-zutaten" style="font-size:1.2rem">0</b>/8 <span data-t="kz_zutaten">Zutaten</span></div>
+    <div class="kz-punkte" id="sk-punkte"></div>
+    <div class="sk-status" id="sk-status"></div>
   </div>
 </section>
 
@@ -971,7 +1060,11 @@ const TEXTE = {
     pz_innen: p => `${p} % innere Schätze`,
     rest: e => `Du hast ${e} nicht vergeben. Hat dir nichts mehr gefehlt – oder wolltest du dich nicht festlegen?`,
     frage_staerkste: x => `<b>Frage für dich</b> – deine stärkste Zutat ist ${x}:`,
-    deine_eigene: n => `deine eigene, ${n}`
+    deine_eigene: n => `deine eigene, ${n}`,
+    kz_frei: n => `${n} frei`,
+    kz_noch: n => n === 1 ? "Noch 1 Zutat nötig" : `Noch ${n} Zutaten nötig`,
+    kz_bereit: "Genug Zutaten – du kannst brauen",
+    kz_voll: "Alle Einheiten vergeben – du kannst brauen"
   },
 
   en: {
@@ -1046,6 +1139,12 @@ const TEXTE = {
     rest: e => `You didn't use ${e}. Was nothing else missing – or did you not want to commit?`,
     frage_staerkste: x => `<b>A question for you</b> – your strongest ingredient is ${x}:`,
     deine_eigene: n => `your own, ${n}`,
+    kz_frei: n => `${n} left`,
+    kz_noch: n => n === 1 ? "1 more ingredient needed" : `${n} more ingredients needed`,
+    kz_bereit: "Enough ingredients – you can brew",
+    kz_voll: "All units used – you can brew",
+    kz_einheiten: "units",
+    kz_zutaten: "ingredients",
 
     // Seitentexte (Schlüssel = data-t im HTML)
     marke: "Happiness Elixir",
@@ -1268,6 +1367,10 @@ function zeigeHinweis(text, budget){
   if(budget){
     const p = document.getElementById("punkte");
     p.classList.remove("warnung"); void p.offsetWidth; p.classList.add("warnung");
+    for(const el of [document.getElementById("kz"), document.getElementById("seitenkessel")]){
+      el.classList.remove("warn"); void el.offsetWidth; el.classList.add("warn");
+      setTimeout(() => el.classList.remove("warn"), 900);
+    }
   }
 }
 function esc(s){
@@ -1401,6 +1504,7 @@ function malIkon(id, menge){
 function aktualisiereBar(){
   const n = zutatenAnzahl();
   const frei = BUDGET - verbraucht();
+  zeichneKesselZaehler(n, frei);
   document.getElementById("zaehler").textContent = n;
   document.getElementById("punkte").textContent = frei;
   document.getElementById("budget-fuell").style.width = (100 * verbraucht() / BUDGET) + "%";
@@ -1468,7 +1572,7 @@ function mischFarbe(){
 
 function starteBrauen(){
   zeige("s-kessel");
-  document.getElementById("brau-fluessigkeit").setAttribute("fill", mischFarbe());
+  document.getElementById("brau-fluessigkeit").setAttribute("fill", "#2C3570");   // feste Trankfarbe (Nachtblau), lenkt die Wahl nicht
   const meldungen = [ico("ic-kolben") + " " + t("kessel_heiss")];
   for(const id in auswahl){
     const {z} = findeZutat(id);
@@ -1942,6 +2046,7 @@ function neuStarten(){
   document.getElementById("s-urkunde").classList.add("versteckt");
   document.body.classList.remove("nach-brauen");
   letzterVergleich = null;
+  letzteMenge = {};
   baueRegale(); aktualisiereBar();
   zeige("s-brauen");
 }
@@ -1999,7 +2104,132 @@ beiEnter("inp-name", el => {
   else knopf.scrollIntoView({behavior:"smooth", block:"center"});
 });
 
+
+// ================= Kessel-Zähler und fliegende Zutaten =================
+let letzteMenge = {};          // id -> Menge beim letzten Zeichnen (für die Tokens)
+let tokensAktiv = false;       // erst nach dem Start, damit beim Aufbau nichts fliegt
+const BEWEGUNG_AUS = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function seitenkesselAn(){ return !!(window.matchMedia && window.matchMedia("(min-width:1380px)").matches); }
+
+function zeichneKesselZaehler(n, frei){
+  const benutzt = BUDGET - frei;
+  const punkte = Array.from({length: MAX_ZUTATEN}, (_, i) => `<i class="${i < n ? "voll" : ""}"></i>`).join("");
+  const status = n < MIN_ZUTATEN ? t("kz_noch", MIN_ZUTATEN - n) : (frei === 0 ? t("kz_voll") : t("kz_bereit"));
+  const bereit = n >= MIN_ZUTATEN;
+  const set = (id, v, html) => { const el = document.getElementById(id); if(el) el[html ? "innerHTML" : "textContent"] = v; };
+  set("kz-einheiten", benutzt); set("sk-einheiten", benutzt);
+  set("kz-zutaten", n); set("sk-zutaten", n);
+  set("kz-frei", t("kz_frei", frei));
+  set("kz-punkte", punkte, true); set("sk-punkte", punkte, true);
+  for(const id of ["kz-status", "sk-status"]){
+    const el = document.getElementById(id); if(!el) continue;
+    el.textContent = status; el.classList.toggle("bereit", bereit);
+  }
+  const fuell = document.getElementById("kz-fuell"); if(fuell) fuell.style.width = (100 * benutzt / BUDGET) + "%";
+  // Feste Trankfarbe (Nachtblau): Die Farbe hängt bewusst nicht von den Zutaten ab, damit sie die Wahl nicht lenkt.
+  const sk = document.getElementById("sk-fuell");
+  if(sk) sk.setAttribute("transform", `translate(0,${80 - 80 * benutzt / BUDGET})`);
+  const mini = document.getElementById("kz-mini-fuell");
+  if(mini) mini.setAttribute("y", String(42 - 26 * benutzt / BUDGET));
+  fliegeTokens();
+}
+
+// Wohin fliegen die Tokens? Breiter Bildschirm: in den Seitenkessel, sonst zum Zähler unten.
+function tokenZiel(){
+  const ziel = seitenkesselAn() ? document.querySelector("#seitenkessel svg")
+             : (getComputedStyle(document.getElementById("kz-mini")).display !== "none"
+                 ? document.getElementById("kz-mini") : document.getElementById("kz-einheiten"));
+  const r = ziel.getBoundingClientRect();
+  return {x: r.left + r.width / 2, y: r.top + (seitenkesselAn() ? r.height * 0.32 : r.height / 2), el: ziel};
+}
+
+function fliegeTokens(){
+  const jetzt = {};
+  for(const id in auswahl) jetzt[id] = auswahl[id].menge;
+  if(eigeneZutat) jetzt["__eigene"] = EIGENE_KOSTEN;
+  const alt = letzteMenge;
+  letzteMenge = jetzt;
+  if(!tokensAktiv) return;
+  const ids = new Set([...Object.keys(alt), ...Object.keys(jetzt)]);
+  let verzoegerung = 0;
+  for(const id of ids){
+    const d = (jetzt[id] || 0) - (alt[id] || 0);
+    if(d === 0) continue;
+    const quelle = id === "__eigene" ? document.querySelector("#karte-eigene h2 .ic")
+                                     : document.querySelector("#card-" + id + " .medaillon");
+    const farbe = id === "__eigene" ? "#7B5EA7" : findeZutat(id).r.hex;
+    const icon = id === "__eigene" ? "ic-funkeln" : findeZutat(id).z.icon;
+    if(BEWEGUNG_AUS){ aufleuchten(); continue; }
+    for(let k = 0; k < Math.abs(d); k++){
+      setTimeout(() => fliege(quelle, icon, farbe, d > 0), verzoegerung);
+      verzoegerung += 130;
+    }
+  }
+}
+
+function anstossen(){
+  const ziel = tokenZiel().el;
+  const zahl = document.getElementById(seitenkesselAn() ? "sk-einheiten" : "kz-einheiten");
+  for(const e of [ziel, zahl]){ e.classList.remove("anstoss"); void e.offsetWidth; e.classList.add("anstoss"); }
+}
+
+// Aufleuchten: Kessel (breit: Seitenkessel, sonst Mini-Kessel) bzw. Zählerbereich, wenn kein Kessel sichtbar ist
+function aufleuchten(){
+  const mini = document.getElementById("kz-mini");
+  const el = seitenkesselAn() ? document.querySelector("#seitenkessel svg")
+           : (getComputedStyle(mini).display !== "none" ? mini : document.querySelector(".kz-werte"));
+  el.classList.remove("leuchtet"); void el.getBoundingClientRect(); el.classList.add("leuchtet");
+}
+
+const MAX_TOKENS = 6;          // mehr gleichzeitige Flüge wären Unruhe – dann nur Aufleuchten
+let tokensImFlug = 0;
+const ANIMATION_DA = typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
+
+function fliege(quelle, icon, farbe, hinein){
+  if(BEWEGUNG_AUS || !ANIMATION_DA || !quelle || tokensImFlug >= MAX_TOKENS){ aufleuchten(); return; }
+  tokensImFlug++;
+  const q = quelle.getBoundingClientRect();
+  const start = {x: q.left + q.width / 2, y: q.top + q.height / 2};
+  const ziel = tokenZiel();
+  const tok = document.createElement("div");
+  tok.className = "token"; tok.style.color = farbe;
+  tok.innerHTML = `<svg class="ic"><use href="#${icon}"/></svg>`;
+  document.body.appendChild(tok);
+  const von = hinein ? start : ziel, nach = hinein ? ziel : start;
+  const mitte = {x: (von.x + nach.x) / 2, y: Math.min(von.y, nach.y) - 80};
+  const pos = (p, s, o) => `translate(${p.x - 17}px, ${p.y - 17}px) scale(${s})`;
+  const anim = tok.animate(hinein ? [
+      {transform: pos(von, 1), opacity: 1},
+      {transform: pos(mitte, 1.05), opacity: 1, offset: .45},
+      {transform: pos(nach, .45), opacity: .9}
+    ] : [
+      {transform: pos(von, .45), opacity: .9},
+      {transform: pos(mitte, .9), opacity: .7, offset: .5},
+      {transform: pos(nach, 1), opacity: 0}
+    ], {duration: 750, easing: "cubic-bezier(.45,.05,.55,.95)"});
+  const fertig = () => { tok.remove(); tokensImFlug = Math.max(0, tokensImFlug - 1); };
+  anim.onfinish = () => { fertig(); if(hinein) anstossen(); };
+  anim.oncancel = fertig;
+}
+
+// Seitenkessel nur zeigen, solange die Vorratskammer im Blick ist
+(function(){
+  const sk = document.getElementById("seitenkessel");
+  const kammer = document.getElementById("s-brauen");
+  const pruefe = () => {
+    const r = kammer.getBoundingClientRect();
+    const sichtbar = r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4;
+    sk.classList.toggle("weg", !sichtbar);
+    document.body.classList.toggle("mit-seitenkessel", seitenkesselAn());
+  };
+  window.addEventListener("scroll", pruefe, {passive: true});
+  window.addEventListener("resize", pruefe);
+  pruefe();
+})();
+
 starteSprache();
+tokensAktiv = true;
 </script>
 </body>
 </html>
