@@ -1,14 +1,24 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="farbe-sepia">
 <head>
 <meta charset="UTF-8">
 <!-- Sicherheitsregel: Die Seite darf nur mit der eigenen Datenbank sprechen und keinen fremden Code laden.
-     Wer DATENBANK_URL einträgt, muss dieselbe Adresse hier unter connect-src eintragen (statt 'none'). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+     Ändert sich DATENBANK_URL, muss die Adresse hier unter connect-src mitgeändert werden. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://glueckselexier-default-rtdb.europe-west1.firebasedatabase.app; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mein Glückselixier – nach al-Ghazālī</title>
 <meta name="theme-color" content="#FDF6EA">
 <meta name="description" content="Braue dein persönliches Glückselixier – eine Werkstatt der Tugenden nach al-Ghazālī für den Philosophieunterricht.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://glueckselixier.de/">
+<meta property="og:title" content="Mein Glückselixier – nach al-Ghazālī">
+<meta property="og:description" content="Braue dein persönliches Glückselixier – eine Werkstatt der Tugenden nach al-Ghazālī für den Philosophieunterricht.">
+<meta property="og:image" content="https://glueckselixier.de/og-bild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Titel „Mein Glückselixier“ neben der Titelseite einer persischen Handschrift des Kimiyā-yi saʿādat von 1308">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -532,9 +542,185 @@
     display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(60,40,20,.25); border:2px solid currentColor;}
   .token svg{width:20px; height:20px;}
   @media print{ #seitenkessel, .token{display:none !important;} }
+
+  /* ===== v2 – Test mit dem Skill „web-design-engineer“ (Redesign · Preserve), 20.12.2026 =====
+     Nur Gestaltung. Texte, Abläufe, IDs, Datenbank, Druck und Sprachen unverändert.
+     Varianten zum Vergleich per Adresszusatz: ?akzent=indigo  ?schrift=serif  (kombinierbar) */
+
+  /* 1 · Regler: 44 px Tippfläche, 28 px Griff, sichtbare Spur bleibt 6 px */
+  .dosis input[type=range]{
+    height:44px; padding:19px 0; margin:0; background-clip:content-box !important;
+    touch-action:pan-y;
+  }
+  .dosis input[type=range]::-webkit-slider-thumb{width:28px; height:28px; border-width:3px; margin-top:0;}
+  .dosis input[type=range]::-moz-range-thumb{width:24px; height:24px; border-width:3px;}
+  .dosis{margin-top:auto; padding-top:6px;}
+  .dosis-skala{margin-top:-10px;}
+
+  /* 4 · Karten einer Zeile gleich hoch, Regler immer auf gleicher Höhe */
+  .zutat{display:flex; flex-direction:column;}
+  .z-desc{min-height:0; margin-bottom:12px;}
+  /* Ist ein Ghazālī-Kasten offen, werden die Nachbarkarten nicht mitgestreckt */
+  .zutaten:has(.z-ghazali:not([hidden])){align-items:start;}
+
+  /* 2 · Hierarchie: Hauptüberschrift ≥ 2,25× (Handy) bis 2,8× (iPad/Laptop) */
+  h1{font-size:clamp(2.25rem, 1.5rem + 2.6vw, 2.8rem); line-height:1.15; letter-spacing:-.02em;}
+  .subtitle{font-size:1.06rem; margin-bottom:32px;}
+  /* Startseite: die Einführung ist der Einstieg, die beiden anderen Karten treten zurück */
+  #s-start > .karte:first-of-type .text p{font-size:1.06rem; line-height:1.65; color:var(--text);}
+  #s-start > .karte:not(:first-of-type){box-shadow:none; background:transparent;}
+  .regal-kopf h2{font-size:1.35rem;}
+
+  /* 5 · Ghazālī-Kasten: getönte Fläche statt Randstreifen */
+  .z-ghazali{border-left:none; border:1px solid var(--k-rand, var(--linie)); border-radius:10px; padding:10px 12px;}
+
+  /* 3 · Farben: vier Regalfarben + Akzent + Warnrot; Sonderfarben auf diese zurückgeführt */
+  .kz-status, #seitenkessel .sk-status{color:var(--c-reichtum);}
+  .kz-status.bereit, #seitenkessel .sk-status.bereit{color:var(--c-gemeinschaft);}
+  .mix-aussen{background:var(--c-reichtum);}
+  .mix-innen{background:var(--c-innen);}   /* bleibt Regalfarbe, auch wenn der Akzent wechselt */
+  .emp-klasse{background:var(--akzent-dunkel);}
+  .emp-alle{background:var(--linie-stark);}
+  .emp-alle{color:var(--text);}
+  .trenner .ic{color:var(--c-reichtum);}
+
+  /* Option B · Akzent Lapislazuli-Indigo (Trankfarbe) – trennt den Akzent von der Regalfarbe „Innere Schätze“ */
+  html.akzent-indigo{--akzent:#2C3570; --akzent-dunkel:#1F2655; --akzent-zart:#ECEEF7;}
+  html.akzent-indigo .btn:disabled{background:#B9BDD6;}
+
+  /* Option B · Überschriften in Serifenschrift vom Gerät (nichts wird nachgeladen) */
+  html.schrift-serif h1, html.schrift-serif .karte h2, html.schrift-serif .regal-kopf h2,
+  html.schrift-serif .u-kopf h2{
+    font-family:Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-weight:700; letter-spacing:-.005em;
+  }
+
+  /* ===== Umbau (Redesign · Overhaul, v0) – 20.12.2026 =====
+     Bildsprache: das Titelblatt der Kimiyā-Handschrift – Lapislazuli, Blattgold, Pergament, Kartuschen.
+     Nur CSS. Texte, Aufbau, IDs, Script, Datenbank unverändert. Druckansicht unberührt (alles in @media screen). */
+  @media screen{
+  :root{
+    --lapis:#1F2A5C; --lapis-2:#2C3570; --gold:#C9A24A; --gold-hell:#E9CF8A;
+    --pergament:#F5ECDA; --pergament-hell:#FBF5E8; --tinte:#2B2118;
+    --bg:var(--pergament); --bg-tief:#ECE0C8; --linie:#E2D2B2; --linie-stark:#CDB68A;
+    --text:var(--tinte);
+    --akzent:var(--lapis-2); --akzent-dunkel:var(--lapis); --akzent-zart:#E9EBF5;
+  }
+  body{overflow-x:clip;}
+  h1, .karte h2, .regal-kopf h2, .u-kopf h2{
+    font-family:Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  }
+
+  /* Kopfleiste: geht nahtlos in das Lapisfeld über */
+  #topbar{background:var(--lapis); border-bottom:1px solid rgba(201,162,74,.35); backdrop-filter:none;}
+  .marke{color:var(--pergament);} .marke .ic{color:var(--gold);}
+  .schrift-regler button, #sprachwahl{background:rgba(255,255,255,.08); color:var(--pergament); border-color:rgba(233,207,138,.35);}
+  .schrift-regler button:hover{background:rgba(255,255,255,.16); border-color:var(--gold);}
+  #sprachwahl option{color:var(--tinte); background:#fff;}
+
+  /* Startseite: Titelblatt – Lapisfeld mit Text links, Handschrift groß rechts */
+  #s-start{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); column-gap:44px; isolation:isolate; padding-top:0;}
+  #s-start::before{content:""; grid-column:1/-1; grid-row:1/5; z-index:-1; background:var(--lapis);
+    margin:0 calc(50% - 50vw) 0; border-bottom:3px double var(--gold);}
+  #s-start > h1{grid-column:1; grid-row:1; text-align:left; color:var(--pergament); padding-top:48px;
+    font-size:clamp(2.4rem, 1.4rem + 3.4vw, 3.4rem); line-height:1.05;}
+  #s-start > h1 .ic{color:var(--gold);}
+  #s-start > .subtitle{grid-column:1; grid-row:2; text-align:left; margin:12px 0 28px; max-width:none; color:var(--gold-hell); font-size:1.08rem;}
+  #s-start > .karte:first-of-type, #s-start .mit-portraet{display:contents;}
+  #s-start > .karte:first-of-type > h2{grid-column:1; grid-row:3; color:var(--gold); margin:0 0 8px; font-size:1.1rem;}
+  #s-start > .karte:first-of-type > h2 .ic{color:var(--gold);}
+  #s-start .mit-portraet .text{grid-column:1; grid-row:4; padding-bottom:52px;}
+  #s-start > .karte:first-of-type .mit-portraet .text p{color:#E8DEC9; font-size:1.07rem; line-height:1.7;}
+  #s-start > .karte:first-of-type .mit-portraet .text p b{color:var(--gold-hell);}
+  #s-start .portraet{grid-column:2; grid-row:1/5; align-self:center; width:auto; padding:40px 0 44px;}
+  #s-start .portraet img{width:100%; max-width:360px; margin:0 auto; border-radius:3px; border:1px solid var(--gold);
+    outline:1px solid rgba(201,162,74,.5); outline-offset:6px; box-shadow:0 18px 40px rgba(0,0,0,.35);}
+  #s-start .portraet figcaption{color:#D9CDB5;} #s-start .portraet figcaption b{color:var(--pergament);}
+  #s-start > .karte:not(:first-of-type), #s-start > .trenner{grid-column:1/-1;}
+  #s-start > .karte:nth-of-type(2){margin-top:32px;}
+  #s-start > .karte:not(:first-of-type){background:var(--pergament-hell); box-shadow:none; border:1px solid var(--linie-stark);
+    outline:1px solid var(--linie); outline-offset:-6px;}
+  @media(max-width:760px){
+    #s-start{grid-template-columns:minmax(0,1fr);}
+    #s-start::before{grid-row:1/6;}
+    #s-start > h1{padding-top:32px;}
+    #s-start > .karte:first-of-type > h2{grid-row:3;}
+    #s-start .portraet{grid-column:1; grid-row:4; padding:4px 0 20px;}
+    #s-start .portraet img{max-width:min(240px, 70%);}
+    #s-start .mit-portraet .text{grid-row:5; padding-bottom:36px;}
+  }
+
+  /* Regalköpfe als Kartuschen – wie die Schriftfelder des Titelblatts */
+  .regal-kopf{justify-content:center; background:var(--lapis); border-radius:12px; padding:12px 20px; margin-bottom:10px;
+    box-shadow:inset 0 0 0 3px var(--lapis), inset 0 0 0 4px var(--gold), inset 0 0 0 7px var(--lapis), inset 0 0 0 8px rgba(201,162,74,.55);}
+  .regal-kopf h2{color:var(--pergament); font-size:1.4rem;}
+  .regal-punkt{background:var(--pergament-hell); box-shadow:inset 0 0 0 1px var(--gold);}
+  .regal-sub{margin:0 0 18px; text-align:center;}
+
+  /* Zutaten: Pergamentkarten mit feinem Goldrand */
+  .zutat{background:var(--pergament-hell); border-color:var(--linie);}
+  .zutat:hover{border-color:var(--k);}
+  .zutat.gewaehlt{background:var(--k-zart);}
+  .medaillon{box-shadow:0 0 0 3px var(--pergament-hell), 0 0 0 4px var(--gold);}
+  .zutat.gewaehlt .medaillon{box-shadow:0 0 0 3px var(--k-zart), 0 0 0 4px var(--k);}
+
+  /* Knöpfe in Lapis */
+  .btn{background:var(--lapis-2);} .btn:hover{background:var(--lapis);}
+  .btn:disabled{background:#B5B9CF;}
+  .btn-2{color:var(--lapis-2); border-color:var(--lapis-2);}
+
+  .aktionsleiste{background:rgba(245,236,218,.96); border-top:3px double var(--gold);}
+  .trenner .ic{color:var(--gold);} .trenner::before, .trenner::after{background:var(--gold);}
+
+  /* Urkunde als Schmuckblatt (nur Bildschirm; Druck bleibt wie bisher) */
+  .urkunde{background:var(--pergament-hell); border:1px solid var(--gold); outline:1px solid var(--gold); outline-offset:-10px; padding:44px 48px;}
+  .urkunde::before{display:none;}
+  .u-kopf{border-bottom:3px double var(--gold);}
+  .u-kopf h2{color:var(--lapis); font-size:1.9rem;}
+  .u-kopf .u-marke{color:#8A6B2A;}
+  .karte{background:var(--pergament-hell); border-color:var(--linie);}
+  }
+
+  /* ===== Umbau: Farbalternativen zum Indigo (?farbe=sepia | violett | hell) ===== */
+  @media screen{
+  /* Sepia: Tinte und Blattgold der Handschrift */
+  html.farbe-sepia{--lapis:#3A2A1E; --lapis-2:#5C4331; --akzent-zart:#F1E6D8;}
+  html.farbe-sepia .btn:disabled{background:#C9BBA8;}
+  /* Violett: der bisherige Akzent der App, im neuen Aufbau */
+  html.farbe-violett{--lapis:#46336B; --lapis-2:#654B8C; --akzent-zart:#F2ECFA;}
+  html.farbe-violett .btn:disabled{background:#CFC4DC;}
+  /* Hell: kein dunkles Feld – Pergament, Gold, bisheriges Violett als Akzent */
+  html.farbe-hell{--lapis:#F7EEDB; --lapis-2:#7B5EA7; --akzent:#7B5EA7; --akzent-dunkel:#654B8C; --akzent-zart:#F2ECFA;}
+  html.farbe-hell #topbar{background:rgba(255,255,255,.94); border-bottom:1px solid var(--linie);}
+  html.farbe-hell .marke{color:var(--text);}
+  html.farbe-hell .marke .ic{color:#9C7A2E;}
+  html.farbe-hell .schrift-regler button, html.farbe-hell #sprachwahl{background:var(--bg-tief); color:var(--text); border-color:var(--linie);}
+  html.farbe-hell #s-start::before{background:#EFE2C6;}
+  html.farbe-hell #s-start > h1{color:var(--tinte);}
+  html.farbe-hell #s-start > h1 .ic{color:#9C7A2E;}
+  html.farbe-hell #s-start > .subtitle{color:#7A5E22;}
+  html.farbe-hell #s-start > .karte:first-of-type > h2, html.farbe-hell #s-start > .karte:first-of-type > h2 .ic{color:#7A5E22;}
+  html.farbe-hell #s-start > .karte:first-of-type .mit-portraet .text p{color:var(--tinte);}
+  html.farbe-hell #s-start > .karte:first-of-type .mit-portraet .text p b{color:var(--tinte);}
+  html.farbe-hell #s-start .portraet figcaption{color:var(--text-2);}
+  html.farbe-hell #s-start .portraet figcaption b{color:var(--text);}
+  html.farbe-hell #s-start .portraet img{box-shadow:0 12px 30px rgba(58,46,34,.25);}
+  html.farbe-hell .regal-kopf h2{color:var(--tinte);}
+  html.farbe-hell .u-kopf h2{color:var(--tinte);}
+  }
+
+  /* Titel wandert in die Kopfleiste, sobald die große Überschrift weggescrollt ist */
+  @media screen{
+  html.titel-wandert .marke span{display:inline; opacity:0; transform:translateY(6px); transition:opacity .25s ease, transform .25s ease;}
+  html.titel-wandert.titel-oben .marke span{opacity:1; transform:none;}
+  }
+
+  /* Feste Trankfarbe Hellblau (entschieden 20.12.; weiterhin unabhängig von den Zutaten) */
+  #brau-fluessigkeit{fill:#5C74C9;}
 </style>
 </head>
 <body>
+
 
 <!-- ================= ICON-SET ================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -698,7 +884,7 @@
   <div class="aktionsleiste">
     <div class="hinweis" data-t="mindestens">Mindestens 4, höchstens 8 Zutaten – dann kann gebraut werden.</div>
     <div class="kz" id="kz">
-      <svg class="kz-mini" id="kz-mini" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 Q8 15 12 15 L36 15 Q40 15 40 18 L38 34 Q37 42 24 42 Q11 42 10 34 Z" fill="#fff" stroke="#3A2E22" stroke-width="2.2"/><rect id="kz-mini-fuell" x="0" y="42" width="48" height="30" fill="#2C3570" clip-path="url(#kc-mini)"/><defs><clipPath id="kc-mini"><path d="M8 18 Q8 15 12 15 L36 15 Q40 15 40 18 L38 34 Q37 42 24 42 Q11 42 10 34 Z"/></clipPath></defs><path d="M8 18 Q8 15 12 15 L36 15 Q40 15 40 18 L38 34 Q37 42 24 42 Q11 42 10 34 Z" fill="none" stroke="#3A2E22" stroke-width="2.2"/></svg>
+      <svg class="kz-mini" id="kz-mini" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="kc-mini"><path d="M10 18 Q8 39 24 40.5 Q40 39 38 18 Z"/></clipPath></defs><path d="M10 18 Q8 39 24 40.5 Q40 39 38 18 Z" fill="#FBF5E8"/><rect id="kz-mini-fuell" x="0" y="42" width="48" height="30" fill="#5C74C9" clip-path="url(#kc-mini)"/><path d="M10 18 Q8 39 24 40.5 Q40 39 38 18" fill="none" stroke="#3A2E22" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 17.5 H42" stroke="#3A2E22" stroke-width="3.6" stroke-linecap="round"/><path d="M9.6 22 Q4.5 22.5 5.5 27.5 M38.4 22 Q43.5 22.5 42.5 27.5" fill="none" stroke="#3A2E22" stroke-width="2" stroke-linecap="round"/><path d="M16 39 L13 45 M32 39 L35 45" stroke="#3A2E22" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="10" r="2" fill="none" stroke="#7A6A57" stroke-width="1.4"/><circle cx="28" cy="6" r="1.4" fill="none" stroke="#7A6A57" stroke-width="1.2"/></svg>
       <div class="kz-werte">
         <div class="kz-zeile"><span class="kz-zahl kz-zahl-e"><b id="kz-einheiten">0</b>/15 <span data-t="kz_einheiten">Einheiten</span></span><div class="kz-spur"><div class="kz-fuell" id="kz-fuell"></div></div><span class="kz-frei" id="kz-frei" style="color:var(--text-2); white-space:nowrap"></span></div>
         <div class="kz-zeile"><span class="kz-zahl"><b id="kz-zutaten">0</b>/8 <span data-t="kz_zutaten">Zutaten</span></span><span class="kz-punkte" id="kz-punkte"></span></div>
@@ -712,8 +898,8 @@
   <div id="seitenkessel" class="weg" aria-hidden="true">
     <svg viewBox="0 0 150 140">
       <defs><clipPath id="sk-clip"><path d="M22 52 Q22 44 32 44 L118 44 Q128 44 128 52 L122 100 Q118 126 75 126 Q32 126 28 100 Z"/></clipPath>
-        <linearGradient id="trank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F4C8A"/><stop offset=".5" stop-color="#2C3570"/><stop offset="1" stop-color="#1F2655"/></linearGradient></defs>
-      <path d="M22 52 Q22 44 32 44 L118 44 Q128 44 128 52 L122 100 Q118 126 75 126 Q32 126 28 100 Z" fill="#fff"/>
+        <linearGradient id="trank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7E93DD"/><stop offset=".5" stop-color="#5C74C9"/><stop offset="1" stop-color="#4A60B0"/></linearGradient></defs>
+      <path d="M22 52 Q22 44 32 44 L118 44 Q128 44 128 52 L122 100 Q118 126 75 126 Q32 126 28 100 Z" fill="#FBF5E8"/>
       <g clip-path="url(#sk-clip)"><g id="sk-fuell" style="transition:transform .4s ease" transform="translate(0,80)">
         <rect x="0" y="46" width="150" height="90" fill="url(#trank)"/>
         <ellipse cx="55" cy="58" rx="22" ry="4.5" fill="#fff" opacity=".35"/>
@@ -722,6 +908,7 @@
       <path d="M22 52 Q22 44 32 44 L118 44 Q128 44 128 52 L122 100 Q118 126 75 126 Q32 126 28 100 Z" fill="none" stroke="#3A2E22" stroke-width="4"/>
       <path d="M16 46 L134 46" stroke="#3A2E22" stroke-width="6" stroke-linecap="round"/>
       <path d="M45 128 l-8 10 M105 128 l8 10" stroke="#3A2E22" stroke-width="4" stroke-linecap="round"/>
+      <path d="M23 58 Q10 60 12 74 M127 58 Q140 60 138 74" fill="none" stroke="#3A2E22" stroke-width="3.5" stroke-linecap="round"/>
     </svg>
     <div class="sk-zahl"><b id="sk-einheiten">0</b>/15 <span data-t="kz_einheiten">Einheiten</span></div>
     <div class="sk-zahl"><b id="sk-zutaten" style="font-size:1.2rem">0</b>/8 <span data-t="kz_zutaten">Zutaten</span></div>
@@ -735,16 +922,19 @@
   <h1 data-t="kessel_h1">Es braut sich etwas zusammen …</h1>
   <div id="kessel-wrap">
     <svg id="kessel-svg" viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg">
-      <ellipse id="dampf" cx="170" cy="78" rx="58" ry="16" fill="#7B5EA7" opacity=".3"/>
-      <g id="loeffel"><rect x="165" y="28" width="7" height="122" rx="3.5" fill="#B98526"/><ellipse cx="168.5" cy="150" rx="17" ry="9" fill="#D9A857"/></g>
-      <path d="M60 140 Q60 120 90 118 L250 118 Q280 120 280 140 L272 230 Q268 285 170 288 Q72 285 68 230 Z" fill="#FFFFFF" stroke="#DFCDB2" stroke-width="3"/>
-      <ellipse id="brau-fluessigkeit" cx="170" cy="141" rx="102" ry="19" fill="#7B5EA7"/>
-      <circle class="bubble" cx="140" cy="138" r="6" fill="#FFFFFF" opacity=".75"/>
-      <circle class="bubble b2" cx="180" cy="140" r="4.5" fill="#FFFFFF" opacity=".75"/>
-      <circle class="bubble b3" cx="210" cy="137" r="5" fill="#FFFFFF" opacity=".75"/>
-      <path d="M100 290 L82 312 M240 290 L258 312 M170 290 L170 314" stroke="#DFCDB2" stroke-width="8" stroke-linecap="round"/>
-      <path d="M124 304 Q170 318 216 304" stroke="#CE6A59" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M138 300 Q152 282 147 302 M188 302 Q203 280 198 300" stroke="#D9A857" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse id="dampf" cx="170" cy="78" rx="58" ry="16" fill="#B8AA92" opacity=".35"/>
+      <g id="loeffel"><rect x="165" y="28" width="7" height="122" rx="3.5" fill="#8A6A44"/><ellipse cx="168.5" cy="150" rx="17" ry="9" fill="#A88358"/></g>
+      <path d="M66 126 Q60 228 98 268 Q128 292 170 292 Q212 292 242 268 Q280 228 274 126 Z" fill="#FBF5E8"/>
+      <ellipse id="brau-fluessigkeit" cx="170" cy="141" rx="100" ry="17" fill="#5C74C9"/>
+      <circle class="bubble" cx="140" cy="138" r="6" fill="#FFFFFF" opacity=".8"/>
+      <circle class="bubble b2" cx="180" cy="140" r="4.5" fill="#FFFFFF" opacity=".8"/>
+      <circle class="bubble b3" cx="210" cy="137" r="5" fill="#FFFFFF" opacity=".8"/>
+      <path d="M66 126 Q60 228 98 268 Q128 292 170 292 Q212 292 242 268 Q280 228 274 126" fill="none" stroke="#3A2E22" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M48 124 H292" stroke="#3A2E22" stroke-width="13" stroke-linecap="round"/>
+      <path d="M65 150 Q36 152 40 182 M275 150 Q304 152 300 182" fill="none" stroke="#3A2E22" stroke-width="6" stroke-linecap="round"/>
+      <path d="M118 284 L100 310 M222 284 L240 310" stroke="#3A2E22" stroke-width="7" stroke-linecap="round"/>
+      <path d="M128 306 Q170 318 212 306" stroke="#CE6A59" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M142 302 Q155 284 150 304 M190 304 Q204 282 199 302" stroke="#D9A857" stroke-width="4" fill="none" stroke-linecap="round"/>
     </svg>
     <p id="brau-status"></p>
   </div>
@@ -790,10 +980,20 @@
 <footer class="fusszeile">
   <details id="impressum">
     <summary><svg class="ic"><use href="#ic-feder"/></svg> <span data-t="impressum">Impressum</span></summary>
-    <!-- ANPASSEN: Wer die App selbst veröffentlicht, trägt hier die eigenen Angaben ein. -->
     <p class="imp-block"><b>Angaben gemäß § 5 DDG</b></p>
-    <p class="imp-block">[Name]<br>[Anschrift]</p>
-    <p class="imp-block">E-Mail: [E-Mail-Adresse]</p>
+    <p class="imp-block">
+      Eymen Khamassi<br>
+      Philosophielehrer am Heinrich-Heine-Gymnasium – Konzeption und Umsetzung
+    </p>
+    <p class="imp-block">
+      Kontaktadresse (Dienststelle):<br>
+      Heinrich-Heine-Gymnasium<br>
+      Harksheider Straße 70<br>
+      22399 Hamburg
+    </p>
+    <p class="imp-block">
+      E-Mail: <a href="mailto:kontakt@glueckselixier.de">kontakt@glueckselixier.de</a>
+    </p>
     <p class="imp-block">
       Dieses Angebot ist ein privates Unterrichtsprojekt. Es ist unabhängig, werbefrei
       und verfolgt keine kommerziellen Zwecke.
@@ -824,11 +1024,11 @@
       <li>Diese Seite setzt <b>keine Cookies</b>, nutzt kein Tracking, lädt keine externen Schriftarten und zeigt keine Werbung.</li>
       <li>Auf deinem Gerät gespeichert (localStorage): deine gewählte Schriftgröße, deine gewählte Sprache und die Bestätigung dieses Hinweises. Dein Name für die Urkunde verlässt dein Gerät nie.</li>
       <li>Beim Brauen werden <b>anonym</b> übermittelt: gewählte Zutaten mit Dosierung, ggf. der Klassencode und der Name einer selbst erfundenen Zutat. Diese Daten dienen nur dem Vergleich („So haben andere gebraut“).</li>
-      <!-- ANPASSEN: Die folgenden Punkte an die eigene Datenbank und das eigene Hosting anpassen (auch die englische Fassung in TEXTE.en.datenschutz_liste). -->
-      <li>Gespeichert werden die Daten in einer Firebase Realtime Database (Google Ireland Ltd.), Serverstandort [Region]. Beim Abruf verarbeitet Google technisch bedingt deine IP-Adresse.</li>
-      <li>Gehostet wird die Seite bei [Anbieter, Serverstandort]. Beim Aufruf verarbeitet der Anbieter technisch bedingt deine IP-Adresse.</li>
+      <li>Gespeichert werden die Daten in einer Firebase Realtime Database (Google Ireland Ltd.), Serverstandort EU (Belgien). Beim Abruf verarbeitet Google technisch bedingt deine IP-Adresse.</li>
+      <li>Gehostet wird die Seite bei der netcup GmbH (Karlsruhe), Serverstandort Deutschland. Beim Aufruf verarbeitet der Anbieter technisch bedingt deine IP-Adresse in Server-Logdateien. Mit dem Anbieter besteht ein Auftragsverarbeitungsvertrag.</li>
+      <li>Wenn du an kontakt@glueckselixier.de schreibst, wird deine E-Mail beim Hoster netcup gespeichert, nur verwendet, um dir zu antworten, und danach gelöscht.</li>
       <li>Die Betreiberin/der Betreiber der Seite kann die gesammelten Vergleichsdaten jederzeit vollständig löschen.</li>
-      <li><b>Verantwortlich</b> im Sinne der DSGVO: [Name, E-Mail-Adresse]. Bei Fragen zu den Daten oder für Löschwünsche genügt eine formlose E-Mail.</li>
+      <li><b>Verantwortlich</b> im Sinne der DSGVO: Eymen Khamassi, <a href="mailto:kontakt@glueckselixier.de">kontakt@glueckselixier.de</a>. Bei Fragen zu den Daten oder für Löschwünsche genügt eine formlose E-Mail.</li>
     </ul>
   </details>
 </footer>
@@ -836,7 +1036,7 @@
 <script>
 // ================= DATENBANK (Firebase Realtime Database) =================
 // URL der eigenen Firebase Realtime Database – ohne Schrägstrich am Ende.
-const DATENBANK_URL = ""; // Eigene Firebase-Adresse eintragen, siehe ANLEITUNG-datenbank.md. Leer = Klassenvergleich aus, es wird nichts gesendet.
+const DATENBANK_URL = "https://glueckselexier-default-rtdb.europe-west1.firebasedatabase.app";
 // ==========================================================================
 
 // ================= DATEN =================
@@ -926,7 +1126,7 @@ const REGALE = [
         frage:"Kann man in einem unfreien Land glücklich sein?" }
     ]},
   { id:"innen", art:"innen", ikon:"ic-funkeln", hex:"#7B5EA7", zart:"#F2ECFA", rand:"#DDD1EC",
-    schild:"Innere Schätze", sub:"Al-Ghazālīs Regal: Zutaten, die man nicht kaufen kann – nur üben",
+    schild:"Innere Schätze", sub:"Al-Ghazālīs Regal: Zutaten, die in dir wachsen, wenn du sie übst",
     zutaten:[
       { id:"selbst", icon:"ic-spiegel", name:"Selbsterkenntnis", desc:"Wissen, was man kann und wer man ist.",
         wirkung:"Du weißt, woran du arbeiten müsstest.",
@@ -1196,10 +1396,11 @@ const TEXTE = {
       <li>This site sets <b>no cookies</b>, uses no tracking, loads no external fonts and shows no advertising.</li>
       <li>Stored on your device (localStorage): your chosen text size, your chosen language and confirmation of this notice. Your name for the certificate never leaves your device.</li>
       <li>When you brew, the following is sent <b>anonymously</b>: the ingredients you chose with their doses, the class code if given, and the name of an ingredient you invented. This data is used only for the comparison (“How others brewed”).</li>
-      <li>The data is stored in a Firebase Realtime Database (Google Ireland Ltd.), server location [region]. When the data is retrieved, Google processes your IP address for technical reasons.</li>
-      <li>The site is hosted by [provider, server location]. When the site is accessed, the provider processes your IP address for technical reasons.</li>
+      <li>The data is stored in a Firebase Realtime Database (Google Ireland Ltd.), server location EU (Belgium). When the data is retrieved, Google processes your IP address for technical reasons.</li>
+      <li>The site is hosted by netcup GmbH (Karlsruhe), server location Germany. When the site is accessed, the provider processes your IP address in server log files for technical reasons. A data processing agreement is in place with the provider.</li>
+      <li>If you write to kontakt@glueckselixier.de, your email is stored by the host netcup, used only to reply to you and deleted afterwards.</li>
       <li>The operator of the site can delete all collected comparison data completely at any time.</li>
-      <li><b>Controller</b> under the GDPR: [name, email address]. For questions about the data or requests for deletion, an informal email is enough.</li>`
+      <li><b>Controller</b> under the GDPR: Eymen Khamassi, <a href="mailto:kontakt@glueckselixier.de">kontakt@glueckselixier.de</a>. For questions about the data or requests for deletion, an informal email is enough.</li>`
   }
 };
 
@@ -1209,7 +1410,7 @@ const REGAL_NAMEN = {
     reichtum:     ["Me", "What I am and what I have"],
     gemeinschaft: ["Me and others", "People I live with"],
     erlebnisse:   ["Me in the world", "What the world offers me"],
-    innen:        ["Inner treasures", "Al-Ghazālī’s shelf: ingredients you can’t buy – only practise"]
+    innen:        ["Inner treasures", "Al-Ghazālī’s shelf: ingredients that grow in you when you practise them"]
   }
 };
 
@@ -2230,6 +2431,164 @@ function fliege(quelle, icon, farbe, hinein){
 
 starteSprache();
 tokensAktiv = true;
+</script>
+<script>
+// Titel in die Kopfleiste: ohne IntersectionObserver bleibt alles wie bisher
+(function(){ try{
+  var h=document.querySelector('#s-start > h1'), r=document.documentElement;
+  if(!h || !('IntersectionObserver' in window)) return;
+  r.classList.add('titel-wandert');
+  new IntersectionObserver(function(e){ r.classList.toggle('titel-oben', !e[e.length-1].isIntersecting); },
+    {rootMargin:'-60px 0px 0px 0px'}).observe(h);
+}catch(e){} })();
+</script>
+<style>
+  /* ===== Umbau v1 – Vorschlag nach UX-Kritik (20.12.2026). Nur Zusatz; das App-Script bleibt unverändert. ===== */
+  @media screen{
+  /* 6 · Mindestgrößen */
+  .dosis-skala{font-size:.8rem;}
+  .portraet figcaption{font-size:.82rem;}
+  .hinweis{font-size:.9rem;}
+  .regal-sub{font-size:.95rem;}
+  /* 7 · Kontrast des Statussatzes */
+  .kz-status, #seitenkessel .sk-status{color:#7A4E0A;}
+  .kz-status.bereit, #seitenkessel .sk-status.bereit{color:#2F6F62;}
+
+  /* 4 · Startseite: klarer Einstieg */
+  .los{display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:14px 26px; font-size:1.05rem; font-weight:700;
+    border-radius:12px; background:var(--gold); color:var(--lapis); border:none; cursor:pointer; min-height:48px;}
+  .los:hover{background:var(--gold-hell);}
+  .los:focus-visible{outline:3px solid var(--gold-hell); outline-offset:3px;}
+
+  /* Datenschutz-Hinweis im Fluss statt über dem Brauen-Knopf */
+  #datenschutz-banner.im-fluss{position:static; box-shadow:none; border-top:none; border-bottom:1px solid var(--linie-stark); background:var(--pergament-hell);}
+
+  /* Für Lehrkräfte: in die Fußzeile */
+  .lk-block{margin:10px 0 0;}
+  .lk-block .btn-text{padding:10px 0; min-height:44px;}
+
+  /* 2 · Regalnavigation, fest unter der Kopfleiste */
+  .regalnav{position:sticky; top:60px; z-index:22; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;
+    margin:0 -20px 18px; padding:10px 20px; background:rgba(245,236,218,.97); border-bottom:3px double var(--gold);}
+  .regalnav::-webkit-scrollbar{display:none;}
+  .regalnav button{flex:none; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border-radius:22px;
+    font-size:.92rem; font-weight:600; background:var(--pergament-hell); color:var(--tinte); border:1px solid var(--linie-stark);}
+  .regalnav{transition:opacity .2s ease, visibility .2s;}
+  .regalnav.weg{opacity:0; visibility:hidden; pointer-events:none;}
+  .regalnav button[aria-current="true"]{border-color:var(--k); box-shadow:inset 0 0 0 1px var(--k);}
+  .regal{scroll-margin-top:130px;}
+
+  /* 2 · Handy: zwei Karten pro Zeile */
+  @media(max-width:560px){
+    .zutaten{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
+    .zutat{padding:12px 9px 8px; border-radius:12px;}
+    .medaillon{width:46px; height:46px; margin-bottom:7px;}
+    .medaillon .ic{width:23px; height:23px;}
+    .z-name{font-size:.9rem;}
+    .z-desc{font-size:.8rem; line-height:1.4; margin-bottom:8px;}
+    .haken{top:7px; right:7px;} .menge-badge{top:7px; left:7px;}
+    .dosis input[type=range]::-webkit-slider-thumb{width:26px; height:26px;}
+  }
+
+  /* 1 · Hinweis unter der Urkunde */
+  .ghazali-hinweis{display:flex; gap:16px; align-items:center; flex-wrap:wrap;}
+  .ghazali-hinweis .gh-text{flex:1; min-width:220px;}
+  .ghazali-hinweis .btn{flex:none;}
+  }
+</style>
+<script>
+// ===== Umbau v1 – Zusatzverhalten (Vorschlag). Greift nur über vorhandene Funktionen ein. =====
+(function(){ try{
+  var R = window.REGALE || (typeof REGALE !== "undefined" ? REGALE : null);
+  var TX = {
+    de:{los:"Los geht’s", lk:"Für Lehrkräfte", lkKnopf:"Klassencode erzeugen", ghH:"Was sagt al-Ghazālī dazu?",
+        ghP:"Bei den inneren Schätzen gibt es jetzt einen <b>i-Knopf</b>. Lies nach, was al-Ghazālī über diese Zutaten denkt – und vergleiche mit deinem Elixier.", ghK:"Zu den inneren Schätzen", nav:"Regale"},
+    en:{los:"Let’s go", lk:"For teachers", lkKnopf:"Create a class code", ghH:"What does al-Ghazālī say?",
+        ghP:"The inner treasures now have an <b>i button</b>. Read what al-Ghazālī thinks about these ingredients – and compare it with your elixir.", ghK:"To the inner treasures", nav:"Shelves"}
+  };
+  function tx(k){ var l = (document.documentElement.lang||"de").slice(0,2); return (TX[l]||TX.de)[k]; }
+  function geh(el, versatz){ if(!el) return; var y = el.getBoundingClientRect().top + window.scrollY - (versatz||70); window.scrollTo({top:y, behavior:"smooth"}); }
+
+  // 4 · Los-geht's-Knopf in der Startseite, Ziel: Formular (Name, Klassencode)
+  var text = document.querySelector('#s-start .mit-portraet .text');
+  var formular = document.getElementById('inp-brauer');
+  if(text && formular){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'los';
+    b.textContent = tx('los'); b.addEventListener('click', function(){ geh(formular.closest('.karte'), 80); setTimeout(function(){ formular.focus({preventScroll:true}); }, 450); });
+    text.appendChild(b);
+  }
+
+  // 4 · Lehrkräfte-Knopf in die Fußzeile
+  var lk = document.querySelector('.klassencode-knopf'), lkH = document.getElementById('klassencode-hinweis'), fuss = document.querySelector('.fusszeile');
+  if(lk && fuss){
+    var d = document.createElement('details'); d.innerHTML = '<summary></summary><div class="lk-block"></div>';
+    d.querySelector('.lk-block').appendChild(lk); if(lkH) d.querySelector('.lk-block').appendChild(lkH);
+    var lkSum = d.querySelector('summary');
+    fuss.insertBefore(d, fuss.firstChild);
+  }
+
+  // Datenschutz-Hinweis oben im Fluss
+  var ban = document.getElementById('datenschutz-banner'), start = document.getElementById('s-start');
+  if(ban && start){ ban.classList.add('im-fluss'); start.parentNode.insertBefore(ban, start); }
+
+  // 2 · Regalnavigation
+  var brauen = document.getElementById('s-brauen'), regale = document.getElementById('regale');
+  if(brauen && regale && R){
+    var nav = document.createElement('nav'); nav.className = 'regalnav'; nav.setAttribute('aria-label', 'Regale');
+    nav.innerHTML = R.map(function(r){ return '<button type="button" data-r="'+r.id+'" style="--k:'+r.hex+'"><span></span></button>'; }).join('');
+    R.forEach(function(r, n){ nav.children[n].querySelector('span').textContent = r.schild; });
+    regale.parentNode.insertBefore(nav, regale);
+    nav.addEventListener('click', function(e){ var k = e.target.closest('button'); if(k) geh(document.getElementById('regal-'+k.dataset.r), 128); });
+    // Navigation nur, solange man in den Regalen ist (nicht über „Fehlt etwas?“ und dem Namensfeld)
+    var letzte = 'regal-' + R[R.length-1].id;
+    function navSichtbar(){ var el = document.getElementById(letzte); if(!el) return;
+      nav.classList.toggle('weg', el.getBoundingClientRect().bottom < 150); }
+    window.addEventListener('scroll', navSichtbar, {passive:true}); window.addEventListener('resize', navSichtbar); navSichtbar();
+    if('IntersectionObserver' in window){
+      var sicht = {};
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ sicht[e.target.id] = e.isIntersecting; });
+        var akt = null; R.forEach(function(r){ if(!akt && sicht['regal-'+r.id]) akt = r.id; });
+        Array.prototype.forEach.call(nav.children, function(k){ k.setAttribute('aria-current', String(k.dataset.r === akt)); });
+        var aktiv = akt && nav.querySelector('[data-r="'+akt+'"]');
+        if(aktiv && nav.scrollWidth > nav.clientWidth){ nav.scrollTo({left: Math.max(0, aktiv.offsetLeft - 20), behavior:'smooth'}); } },
+        {rootMargin:'-140px 0px -55% 0px'});
+      R.forEach(function(r){ var el = document.getElementById('regal-'+r.id); if(el) io.observe(el); });
+    }
+  }
+
+  // 3 · Ein Bedienweg: Antippen der Karte erhöht die Dosis um 1 (nach 3 wieder 0), wie der Regler
+  document.addEventListener('click', function(e){
+    var karte = e.target.closest && e.target.closest('.zutat');
+    if(!karte || e.target.closest('input, button, .z-ghazali, .dosis')) return;
+    e.stopPropagation();
+    var id = karte.id.replace(/^card-/, ''), sl = document.getElementById('sl-'+id);
+    if(!sl) return;
+    var neu = (+sl.value >= 3) ? 0 : (+sl.value + 1);
+    sl.value = neu; schiebe(id, String(neu));
+  }, true);
+
+  // 1 · Hinweis unter der Urkunde, sobald gebraut wurde
+  var urk = document.getElementById('urkunde');
+  if(urk){
+    var karte = document.createElement('div'); karte.className = 'karte ghazali-hinweis'; karte.hidden = true;
+    karte.innerHTML = '<div class="gh-text"><h2></h2><p></p></div><button type="button" class="btn"></button>';
+    karte.querySelector('button').addEventListener('click', function(){ geh(document.getElementById('regal-innen'), 128); });
+    urk.parentNode.insertBefore(karte, urk.nextSibling);
+    var zeigeKarte = function(){ karte.hidden = !document.body.classList.contains('nach-brauen'); };
+    new MutationObserver(zeigeKarte).observe(document.body, {attributes:true, attributeFilter:['class']}); zeigeKarte();
+  }
+  // Texte setzen und bei jedem Sprachwechsel erneuern (die App schreibt ihre eigenen Texte dabei neu)
+  function texte(){
+    var los = document.querySelector('.los'); if(los) los.textContent = tx('los');
+    if(typeof lkSum !== 'undefined' && lkSum){ lkSum.textContent = tx('lk'); lk.textContent = tx('lkKnopf'); }
+    var gh = document.querySelector('.ghazali-hinweis');
+    if(gh){ gh.querySelector('h2').textContent = tx('ghH'); gh.querySelector('p').innerHTML = tx('ghP'); gh.querySelector('button').textContent = tx('ghK'); }
+    var nv = document.querySelector('.regalnav');
+    if(nv && R){ nv.setAttribute('aria-label', tx('nav')); R.forEach(function(r, n){ nv.children[n].querySelector('span').textContent = r.schild; }); }
+  }
+  texte();
+  new MutationObserver(function(){ setTimeout(texte, 0); }).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+}catch(err){ if(window.console) console.warn('v1-Zusatz:', err); } })();
 </script>
 </body>
 </html>
